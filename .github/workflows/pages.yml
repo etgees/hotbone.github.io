@@ -1,4 +1,4 @@
-# Deploy static site to GitHub Pages
+# Deploy static site to GitHub Pages (allowlisted public assets only)
 name: Deploy static site to GitHub Pages
 
 on:
@@ -28,12 +28,21 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Stage public static files
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp *.html _site/
+          cp -r assets _site/
+          for f in CNAME robots.txt sitemap.xml; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

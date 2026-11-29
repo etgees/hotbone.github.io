@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <rect width="160" height="160" fill="#111111" stroke="#D4AF37" stroke-width="4"/>
+  <rect x="8" y="8" width="144" height="144" fill="#1A1416" stroke="#800020" stroke-width="2"/>
+  <!-- Corner decorative notches -->
+  <polygon points="0,0 24,0 0,24" fill="#800020"/>
+  <polygon points="160,0 136,0 160,24" fill="#D4AF37"/>
+  <polygon points="0,160 24,160 0,136" fill="#D4AF37"/>
+  <polygon points="160,160 136,160 160,136" fill="#800020"/>
+  
+  <!-- Team Header -->
+  <text x="80" y="36" text-anchor="middle" fill="#800020" font-family="'Impact', 'Bebas Neue', sans-serif" font-size="14" font-weight="900" letter-spacing="2">HOTBONE</text>
+  
+  <!-- Jersey Number -->
+  <text x="80" y="106" text-anchor="middle" fill="#D4AF37" font-family="'Impact', 'Bebas Neue', sans-serif" font-size="68" font-weight="900" letter-spacing="2">#07</text>
+  
+  <!-- Player / Sub-label -->
+  <rect x="30" y="120" width="100" height="20" fill="#800020" stroke="#D4AF37" stroke-width="1"/>
+  <text x="80" y="135" text-anchor="middle" fill="#D4AF37" font-family="'Arial Black', sans-serif" font-size="10" font-weight="900" letter-spacing="1">TSAI</text>
+</svg>
+

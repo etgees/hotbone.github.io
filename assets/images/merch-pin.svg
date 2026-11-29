@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="pinGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="#140e10"/>
+  <circle cx="100" cy="100" r="80" fill="url(#pinGlow)"/>
+  
+  <!-- Metallic Pin Badge -->
+  <polygon points="100,30 165,75 165,135 100,175 35,135 35,75" fill="#1A1416" stroke="#D4AF37" stroke-width="4"/>
+  <polygon points="100,38 155,77 155,130 100,165 45,130 45,77" fill="#800020" stroke="#f3cf65" stroke-width="2"/>
+  
+  <!-- Center HotBone Emblem -->
+  <circle cx="100" cy="100" r="32" fill="#111111" stroke="#D4AF37" stroke-width="2"/>
+  <text x="100" y="96" text-anchor="middle" fill="#f3cf65" font-family="'Impact', 'Bebas Neue', sans-serif" font-size="18" font-weight="900">HB</text>
+  <text x="100" y="114" text-anchor="middle" fill="#D4AF37" font-family="'Impact', 'Bebas Neue', sans-serif" font-size="9" font-weight="900" letter-spacing="1">HOTBONE</text>
+  <polygon points="100,60 105,72 118,72 108,80 112,92 100,84 88,92 92,80 82,72 95,72" fill="#D4AF37" transform="scale(0.5) translate(100, 30)"/>
+</svg>

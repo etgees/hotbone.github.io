@@ -4,781 +4,487 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>選手名鑑 Roster | HotBone 文華哈棒隊 - NPB 職棒規格選手名冊</title>
-  <meta name="description" content="文華哈棒隊 (HotBone) 選手名鑑 — 比照 NPB 橫濱 DeNA 灣星隊規格：隊長 Angus、不焚者蔡仲、浪子哲學 Zizen、重砲陳言愈等選手寫真與獨家黑歷史！">
+  <meta name="description" content="文華哈棒隊 (HotBone) 選手名鑑 — 比照 NPB 橫濱 DeNA 灣星隊規格：隊長 Angus、不焚者蔡仲、浪子哲學 Zizen、重砲陳言愈等選手檔案與會員限定獨家黑歷史！">
+  <link rel="canonical" href="https://hot-bone.com/roster.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hot-bone.com/roster.html">
+  <meta property="og:title" content="選手名鑑 Roster | HotBone 文華哈棒隊">
+  <meta property="og:description" content="2026 賽季登錄成員與費洛蒙戰力數據總覽，登入免費會員解鎖隊員獨家黑歷史！">
+  <meta property="og:image" content="https://hot-bone.com/assets/images/logo-banner.png">
   <link rel="icon" type="image/png" href="assets/images/logo-emblem.png">
 
-  <!-- Tailwind CSS CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            hb: {
-              burgundy: '#800020',
-              'burgundy-light': '#9d1135',
-              'burgundy-dark': '#4a0013',
-              gold: '#D4AF37',
-              'gold-light': '#f3cf65',
-              dark: '#111111',
-              surface: '#1A1416',
-              card: '#1F171A'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Supabase JS SDK -->
+  <script src="assets/js/tailwind-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- Custom NPB DeNA Design CSS -->
   <link rel="stylesheet" href="assets/css/custom.css">
 </head>
 <body class="bg-[#111111] text-gray-100 min-h-screen flex flex-col antialiased selection:bg-[#800020] selection:text-[#D4AF37] bg-baseball-texture font-sans">
 
-  <!-- ==========================================
-       NPB DeNA 風格頂部導覽列 (Top Header)
-       ========================================== -->
-  <header class="sticky top-0 z-50 bg-[#111111]/95 backdrop-blur-md border-b-2 border-[#D4AF37] shadow-xl">
-    
-    <!-- 頂部即時小工具列 -->
-    <div class="bg-[#1A1416] border-b border-[#800020]/40 text-xs py-1.5 px-4 hidden sm:block">
-      <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <div class="flex items-center space-x-3 text-gray-300">
-          <span class="npb-badge-burgundy text-[10px] py-0.5 px-2">NPB OFFICIAL ROSTER</span>
-          <span class="font-bold text-[#f3cf65]">哈棒名鑑：</span>
-          <span class="text-gray-300">2026 賽季登錄成員與費洛蒙戰力數據總覽</span>
-        </div>
-        <div class="flex items-center space-x-4">
-          <a href="meet_the_team.html#fanclub" class="text-gray-300 hover:text-[#D4AF37] transition font-semibold">
-            🏆 哈棒兄弟會 (Fan Club)
-          </a>
-          <a href="merch.html" class="text-[#D4AF37] hover:text-yellow-300 font-bold">
-            🛍️ BAYSTORE 官方商城
-          </a>
-          <div class="flex items-center space-x-2.5 pl-2 border-l border-gray-700 text-gray-400">
-            <a href="https://www.instagram.com/hotbone_whsh" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition" title="Instagram">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="https://www.facebook.com/whshhotboner" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition" title="Facebook">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.595 0 9 1.583 9 4.615V8z"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 主導覽列 -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <a href="index.html" class="flex items-center space-x-3.5 group">
-          <img src="assets/images/logo-emblem.png" alt="HotBone Emblem" class="w-12 h-12 object-contain group-hover:scale-105 transition-transform duration-300">
-          <div class="flex flex-col">
-            <span class="text-2xl sm:text-3xl font-black tracking-wider text-[#D4AF37] font-bebas leading-none group-hover:text-yellow-300 transition-colors">
-              HOTBONE
-            </span>
-            <span class="text-[10px] tracking-widest text-gray-400 font-bold uppercase mt-0.5">
-              文華哈棒隊 官方門戶
-            </span>
-          </div>
-        </a>
-
-        <!-- 導覽連結 -->
-        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
-          <a href="index.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-gray-300 group-hover:text-[#D4AF37] tracking-wider">首頁</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">TOP</span>
-          </a>
-          <a href="roster.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-[#D4AF37] tracking-wider">選手名鑑</span>
-            <span class="block text-[10px] font-mono text-[#D4AF37] uppercase -mt-0.5">ROSTER</span>
-          </a>
-          <a href="legends.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-gray-300 group-hover:text-[#D4AF37] tracking-wider">賽程・傳奇</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">GAME & LORE</span>
-          </a>
-          <a href="merch.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-gray-300 group-hover:text-[#D4AF37] tracking-wider">官方商城</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">BAYSTORE</span>
-          </a>
-          <a href="meet_the_team.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-gray-300 group-hover:text-[#D4AF37] tracking-wider">怡園主場</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">STADIUM</span>
-          </a>
-
-          <button id="easter-egg-btn" class="ml-2 px-3.5 py-2 bg-[#800020] text-[#D4AF37] border-2 border-[#D4AF37] text-xs font-black tracking-wider uppercase hover:bg-[#9d1135] transition shadow-md flex items-center space-x-1.5">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-            <span>老司機機密 18+</span>
-          </button>
-
-          <div class="auth-btn-container pl-2"></div>
-        </nav>
-
-        <div class="md:hidden flex items-center">
-          <button id="mobile-menu-btn" type="button" class="text-gray-300 hover:text-white p-2 border border-gray-700 bg-[#1A1416] rounded-sm focus:outline-none" aria-expanded="false">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
-          </button>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 行動版選單 -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#1A1416] border-b-2 border-[#D4AF37] px-4 pt-3 pb-6 space-y-2.5">
-      <a href="index.html" class="block px-3 py-2 text-base font-bold text-gray-200 hover:text-[#D4AF37]">首頁 (TOP)</a>
-      <a href="roster.html" class="block px-3 py-2 text-base font-bold text-[#D4AF37] bg-[#800020]/20 border-l-4 border-[#D4AF37]">選手名鑑 (ROSTER)</a>
-      <a href="legends.html" class="block px-3 py-2 text-base font-bold text-gray-200 hover:text-[#D4AF37]">賽程・傳奇 (GAME & LORE)</a>
-      <a href="merch.html" class="block px-3 py-2 text-base font-bold text-gray-200 hover:text-[#D4AF37]">官方商城 (BAYSTORE)</a>
-      <a href="meet_the_team.html" class="block px-3 py-2 text-base font-bold text-gray-200 hover:text-[#D4AF37]">怡園主場與基地 (STADIUM)</a>
-      <button class="easter-egg-trigger w-full text-left px-3 py-2 text-sm font-bold bg-red-950/60 border border-red-600 text-red-300 flex items-center justify-between">
-        <span>老司機深夜機密 (未滿 18 歲止步)</span>
-        <span class="text-xs bg-red-800 text-white px-2 py-0.5 font-mono">18+</span>
-      </button>
-      <div class="auth-btn-container pt-2"></div>
-    </div>
-  </header>
-
-  <!-- ==========================================
-       頁面標題橫幅 (Header Banner)
-       ========================================== -->
-  <section class="py-14 bg-vintage-stripes border-b-2 border-[#D4AF37] text-center relative overflow-hidden">
-    <div class="max-w-4xl mx-auto px-4 relative z-10">
-      <div class="inline-block px-3 py-1 bg-[#800020] border border-[#D4AF37] text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 font-bebas">
-        NPB ROSTER // 文華 14 屆核心名冊
-      </div>
-      <h1 class="text-4xl sm:text-6xl font-black text-white font-headline uppercase tracking-tight">
-        文華哈棒隊 選手名鑑
-      </h1>
-      <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
-        比照日本職棒 (NPB) 規格建立的球員卡牌檔案庫！登入會員更可解鎖每位隊員的獨家黑歷史爆料！
-      </p>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       位置切換篩選器 (Roster Filter Tabs)
-       全體成員 / 先發打線 / 牛棚幹話特攻 / 傳奇殿堂
-       ========================================== -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <button class="roster-filter-btn px-6 py-2.5 text-xs sm:text-sm font-black tracking-wider uppercase border-2 border-[#D4AF37] bg-[#800020] text-[#D4AF37] transition shadow-md" data-filter="all">
-        全體成員 (ALL)
-      </button>
-      <button class="roster-filter-btn px-6 py-2.5 text-xs sm:text-sm font-black tracking-wider uppercase border-2 border-gray-700 bg-[#1A1416] text-gray-400 hover:text-white transition" data-filter="starters">
-        先發打線 (STARTERS)
-      </button>
-      <button class="roster-filter-btn px-6 py-2.5 text-xs sm:text-sm font-black tracking-wider uppercase border-2 border-gray-700 bg-[#1A1416] text-gray-400 hover:text-white transition" data-filter="bullpen">
-        牛棚幹話特攻 (BULLPEN)
-      </button>
-      <button class="roster-filter-btn px-6 py-2.5 text-xs sm:text-sm font-black tracking-wider uppercase border-2 border-gray-700 bg-[#1A1416] text-gray-400 hover:text-white transition" data-filter="legends">
-        傳奇殿堂 (HALL OF FAME)
-      </button>
-    </div>
+  <div id="site-header"
+       data-utility-badge="NPB OFFICIAL ROSTER"
+       data-utility-label="哈棒名鑑："
+       data-utility-text="2026 賽季登錄成員與費洛蒙戰力數據總覽">
   </div>
 
-  <!-- ==========================================
-       選手名鑑卡牌網格 (Player Cards Grid)
-       滿版選手寫真框架 + 巨幅半透明背景背號 + 俐落硬邊框
-       ========================================== -->
-  <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="roster-grid">
-      
-      <!-- Card 1: Angus 隊長 (#01) -->
-      <div class="player-card-item npb-card p-6 flex flex-col justify-between" data-category="starters">
-        <!-- 巨幅半透明背號浮水印 -->
-        <div class="npb-jersey-number">#01</div>
+  <main id="main-content" class="flex-grow">
 
-        <div class="relative z-10">
-          <!-- 卡牌頂部標籤與背號 -->
-          <div class="flex justify-between items-start mb-4">
-            <div>
-              <span class="npb-badge-burgundy text-xs">CAPTAIN // 隊長</span>
-              <h3 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">Angus 隊長</h3>
-              <p class="text-xs text-gray-400 font-mono">NO.01 ✕ 精神領袖 ✕ 費洛蒙調度官</p>
-            </div>
-            <div class="text-3xl font-black text-[#D4AF37] font-bebas">#01</div>
-          </div>
-
-          <!-- 滿版選手寫真框架 (NPB 職棒俐落風格) -->
-          <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
-            <div class="text-center">
-              <span class="font-bebas text-5xl text-[#D4AF37] font-black block">ANGUS</span>
-              <p class="text-[10px] text-gray-500 font-mono mt-1">OFFICIAL PLAYER PORTRAIT</p>
-            </div>
-            <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-[#800020] text-[#D4AF37] text-[10px] font-bold border border-[#D4AF37]/40">
-              全體爭寵核心領袖
-            </div>
-          </div>
-
-          <!-- 選手座右銘 -->
-          <div class="p-3 bg-[#111111] border-l-4 border-[#D4AF37] mb-5 text-xs text-gray-300 italic">
-            「棒球只是藉口，只要群組還在吵架，哈棒隊就永遠生氣勃勃！」
-          </div>
-
-          <!-- 數據面板 (費洛蒙指標 & 幹話輸出率) -->
-          <div class="space-y-3 text-xs mb-5">
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>費洛蒙調度指標</span>
-                <span class="text-[#D4AF37] font-mono font-bold">99%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-gradient-to-r from-[#800020] to-[#D4AF37]" style="width: 99%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>幹話輸出率 (群組製造內鬥)</span>
-                <span class="text-[#f3cf65] font-mono font-bold">98%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-[#D4AF37]" style="width: 98%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 會員限定黑歷史爆料區塊 (保留原生 ID 與邏輯) -->
-          <div class="player-secret-box p-3.5 bg-[#140e11] border border-[#800020] relative">
-            <div class="secret-locked-state text-center py-2">
-              <div class="filter blur-sm select-none text-xs text-gray-500 font-mono">
-                【機密】此處記載 Angus 隊長的深夜黑歷史與爭寵語錄
-              </div>
-              <button onclick="window.HotBoneAuth.openModal('login', '請先登入哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-[#D4AF37] hover:underline flex items-center justify-center space-x-1 mx-auto uppercase">
-                <span>🔒 登入會員解鎖獨家黑歷史</span>
-              </button>
-            </div>
-            <div class="secret-unlocked-state hidden text-xs text-[#f3cf65] leading-relaxed">
-              <span class="text-[10px] font-black text-black bg-[#D4AF37] px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
-              <span>爆料：據說只要被隊長稱讚球技，當天晚上群組被洗版爭寵的機率高達 99%！</span>
-            </div>
-          </div>
+    <!-- 頁面標題橫幅 -->
+    <section class="py-14 bg-vintage-stripes border-b-2 border-[#D4AF37] text-center relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 relative z-10">
+        <div class="inline-block px-3 py-1 bg-[#800020] border border-[#D4AF37] text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 font-bebas">
+          NPB ROSTER // 文華 14 屆核心名冊
         </div>
-
-        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#800020] text-[#D4AF37] border border-[#D4AF37]">#群組核心</span>
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#創隊元老</span>
-        </div>
-      </div>
-
-      <!-- Card 2: 蔡仲 (#07) -->
-      <div class="player-card-item npb-card p-6 flex flex-col justify-between" data-category="starters">
-        <div class="npb-jersey-number">#07</div>
-
-        <div class="relative z-10">
-          <div class="flex justify-between items-start mb-4">
-            <div>
-              <span class="npb-badge-gold text-xs">UNBURNT // 不焚者</span>
-              <h3 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">蔡仲</h3>
-              <p class="text-xs text-gray-400 font-mono">NO.07 ✕ 內野鐵壁 ✕ 靈魂支柱</p>
-            </div>
-            <div class="text-3xl font-black text-[#D4AF37] font-bebas">#07</div>
-          </div>
-
-          <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
-            <div class="text-center">
-              <span class="font-bebas text-5xl text-blue-400 font-black block">TSAI</span>
-              <p class="text-[10px] text-gray-500 font-mono mt-1">OFFICIAL PLAYER PORTRAIT</p>
-            </div>
-            <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-blue-900 text-blue-200 text-[10px] font-bold border border-blue-400/50">
-              守備率 100% 鋼鐵內野
-            </div>
-          </div>
-
-          <div class="p-3 bg-[#111111] border-l-4 border-blue-500 mb-5 text-xs text-gray-300 italic">
-            「人在球在，棒在魂在！火燒不毀的哈棒鋼鐵防線。」
-          </div>
-
-          <div class="space-y-3 text-xs mb-5">
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>防守抗壓指標</span>
-                <span class="text-blue-400 font-mono font-bold">97%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-blue-600" style="width: 97%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>幹話輸出率 (冷面內野吐嘈)</span>
-                <span class="text-blue-300 font-mono font-bold">95%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-blue-400" style="width: 95%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="player-secret-box p-3.5 bg-[#140e11] border border-blue-900 relative">
-            <div class="secret-locked-state text-center py-2">
-              <div class="filter blur-sm select-none text-xs text-gray-500 font-mono">
-                【機密】不焚者蔡仲在群組內的私密抗火語錄
-              </div>
-              <button onclick="window.HotBoneAuth.openModal('login', '請先登入哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-blue-400 hover:underline flex items-center justify-center space-x-1 mx-auto uppercase">
-                <span>🔒 登入會員解鎖獨家黑歷史</span>
-              </button>
-            </div>
-            <div class="secret-unlocked-state hidden text-xs text-blue-300 leading-relaxed">
-              <span class="text-[10px] font-black text-black bg-blue-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
-              <span>爆料：號稱不焚者，但只要提到隊友失誤，內心的怒火比球場正午太陽還烈！</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-blue-950 text-blue-300 border border-blue-800">#不焚者</span>
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#二壘鐵閘</span>
-        </div>
-      </div>
-
-      <!-- Card 3: Zizen (#10) -->
-      <div class="player-card-item npb-card p-6 flex flex-col justify-between" data-category="starters">
-        <div class="npb-jersey-number">#10</div>
-
-        <div class="relative z-10">
-          <div class="flex justify-between items-start mb-4">
-            <div>
-              <span class="npb-badge-burgundy text-xs">PHEROMONE // 費洛蒙擔當</span>
-              <h3 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">Zizen</h3>
-              <p class="text-xs text-gray-400 font-mono">NO.10 ✕ 中外野手 ✕ 浪子哲學家</p>
-            </div>
-            <div class="text-3xl font-black text-[#D4AF37] font-bebas">#10</div>
-          </div>
-
-          <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
-            <div class="text-center">
-              <span class="font-bebas text-5xl text-pink-400 font-black block">ZIZEN</span>
-              <p class="text-[10px] text-gray-500 font-mono mt-1">OFFICIAL PLAYER PORTRAIT</p>
-            </div>
-            <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-pink-900 text-pink-200 text-[10px] font-bold border border-pink-400/50">
-              女粉競爭防守率 100%
-            </div>
-          </div>
-
-          <div class="p-3 bg-[#111111] border-l-4 border-pink-500 mb-5 text-xs text-gray-300 italic">
-            「給女生空間讓她們競爭一下，球場也是如此。」
-          </div>
-
-          <div class="space-y-3 text-xs mb-5">
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>費洛蒙擴散半徑</span>
-                <span class="text-pink-400 font-mono font-bold">100%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-gradient-to-r from-purple-600 to-pink-500" style="width: 100%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>幹話輸出率 (浪子戀愛講堂)</span>
-                <span class="text-pink-300 font-mono font-bold">98%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-pink-500" style="width: 98%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="player-secret-box p-3.5 bg-[#140e11] border border-pink-900 relative">
-            <div class="secret-locked-state text-center py-2">
-              <div class="filter blur-sm select-none text-xs text-gray-500 font-mono">
-                【機密】Zizen 私藏外野泡妞心理學講義
-              </div>
-              <button onclick="window.HotBoneAuth.openModal('login', '請先登入哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-pink-400 hover:underline flex items-center justify-center space-x-1 mx-auto uppercase">
-                <span>🔒 登入會員解鎖獨家黑歷史</span>
-              </button>
-            </div>
-            <div class="secret-unlocked-state hidden text-xs text-pink-300 leading-relaxed">
-              <span class="text-[10px] font-black text-black bg-pink-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
-              <span>爆料：外野接球時一定要撥頭髮，據統計此動作能讓防守吸睛度瞬間增加 300%！</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-pink-950 text-pink-300 border border-pink-800">#浪子哲學</span>
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#外野長傳</span>
-        </div>
-      </div>
-
-      <!-- Card 4: 彥文 (#69) -->
-      <div class="player-card-item npb-card p-6 flex flex-col justify-between" data-category="bullpen">
-        <div class="npb-jersey-number">#69</div>
-
-        <div class="relative z-10">
-          <div class="flex justify-between items-start mb-4">
-            <div>
-              <span class="npb-badge-gold text-xs">PYTHON // 大蟒蛇</span>
-              <h3 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">彥文</h3>
-              <p class="text-xs text-gray-400 font-mono">NO.69 ✕ 指定打擊 ✕ 深夜專欄主編</p>
-            </div>
-            <div class="text-3xl font-black text-[#D4AF37] font-bebas">#69</div>
-          </div>
-
-          <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
-            <div class="text-center">
-              <span class="font-bebas text-5xl text-purple-400 font-black block">YENWEN</span>
-              <p class="text-[10px] text-gray-500 font-mono mt-1">OFFICIAL PLAYER PORTRAIT</p>
-            </div>
-            <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-purple-900 text-purple-200 text-[10px] font-bold border border-purple-400/50">
-              18+ 老司機認證打者
-            </div>
-          </div>
-
-          <div class="p-3 bg-[#111111] border-l-4 border-purple-500 mb-5 text-xs text-gray-300 italic">
-            「未滿 18 歲請由大蟒蛇陪同觀看！直視最狂野的棒球秘密。」
-          </div>
-
-          <div class="space-y-3 text-xs mb-5">
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>老司機威力指標</span>
-                <span class="text-purple-400 font-mono font-bold">99%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-purple-600" style="width: 99%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>幹話輸出率 (深夜諮商威力)</span>
-                <span class="text-purple-300 font-mono font-bold">96%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-purple-400" style="width: 96%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="player-secret-box p-3.5 bg-[#140e11] border border-purple-900 relative">
-            <div class="secret-locked-state text-center py-2">
-              <div class="filter blur-sm select-none text-xs text-gray-500 font-mono">
-                【機密】大蟒蛇彥文深夜私房重裝武力解析
-              </div>
-              <button onclick="window.HotBoneAuth.openModal('login', '請先登入哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-purple-400 hover:underline flex items-center justify-center space-x-1 mx-auto uppercase">
-                <span>🔒 登入會員解鎖獨家黑歷史</span>
-              </button>
-            </div>
-            <div class="secret-unlocked-state hidden text-xs text-purple-300 leading-relaxed">
-              <span class="text-[10px] font-black text-black bg-purple-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
-              <span>爆料：深夜專欄所有稿件均在凌晨兩點揮棒後親筆撰寫，費洛蒙濃度完全破表！</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-purple-950 text-purple-300 border border-purple-800">#深夜專欄</span>
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#核彈重砲</span>
-        </div>
-      </div>
-
-      <!-- Card 5: 阿昕 & 張BO (#23) -->
-      <div class="player-card-item npb-card p-6 flex flex-col justify-between" data-category="bullpen">
-        <div class="npb-jersey-number">#23</div>
-
-        <div class="relative z-10">
-          <div class="flex justify-between items-start mb-4">
-            <div>
-              <span class="npb-badge-burgundy text-xs">TACTICS // 吐槽雙煞</span>
-              <h3 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">阿昕 & 張BO</h3>
-              <p class="text-xs text-gray-400 font-mono">NO.23 / #88 ✕ 戰術分析 ✕ 無情吐槽</p>
-            </div>
-            <div class="text-3xl font-black text-[#D4AF37] font-bebas">#23</div>
-          </div>
-
-          <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
-            <div class="text-center">
-              <span class="font-bebas text-5xl text-emerald-400 font-black block">DUO</span>
-              <p class="text-[10px] text-gray-500 font-mono mt-1">OFFICIAL PLAYER PORTRAIT</p>
-            </div>
-            <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-emerald-900 text-emerald-200 text-[10px] font-bold border border-emerald-400/50">
-              官方 Podcast 吐槽主力
-            </div>
-          </div>
-
-          <div class="p-3 bg-[#111111] border-l-4 border-emerald-500 mb-5 text-xs text-gray-300 italic">
-            「專門精準戳破直男幻覺，無情吐槽但球打得比誰都認真。」
-          </div>
-
-          <div class="space-y-3 text-xs mb-5">
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>毒舌命中率指標</span>
-                <span class="text-emerald-400 font-mono font-bold">100%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-emerald-500" style="width: 100%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>幹話輸出率 (連環吐槽火力)</span>
-                <span class="text-emerald-300 font-mono font-bold">97%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-emerald-400" style="width: 97%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="player-secret-box p-3.5 bg-[#140e11] border border-emerald-900 relative">
-            <div class="secret-locked-state text-center py-2">
-              <div class="filter blur-sm select-none text-xs text-gray-500 font-mono">
-                【機密】雙煞未公開的無情吐槽金句手稿
-              </div>
-              <button onclick="window.HotBoneAuth.openModal('login', '請先登入哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-emerald-400 hover:underline flex items-center justify-center space-x-1 mx-auto uppercase">
-                <span>🔒 登入會員解鎖獨家黑歷史</span>
-              </button>
-            </div>
-            <div class="secret-unlocked-state hidden text-xs text-emerald-300 leading-relaxed">
-              <span class="text-[10px] font-black text-black bg-emerald-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
-              <span>爆料：每次賽後檢討會，吐槽隊友字數永遠是技術分析字數的 10 倍以上！</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">#無情吐槽</span>
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#戰術首席</span>
-        </div>
-      </div>
-
-      <!-- Card 6: 陳言愈 (#99) -->
-      <div class="player-card-item npb-card p-6 flex flex-col justify-between" data-category="legends">
-        <div class="npb-jersey-number">#99</div>
-
-        <div class="relative z-10">
-          <div class="flex justify-between items-start mb-4">
-            <div>
-              <span class="npb-badge-gold text-xs">HALL OF FAME // 傳奇</span>
-              <h3 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">陳言愈</h3>
-              <p class="text-xs text-gray-400 font-mono">NO.99 ✕ 滿貫傳奇 ✕ 永恆神話</p>
-            </div>
-            <div class="text-3xl font-black text-[#D4AF37] font-bebas">#99</div>
-          </div>
-
-          <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
-            <div class="text-center">
-              <span class="font-bebas text-5xl text-[#D4AF37] font-black block">YENYU</span>
-              <p class="text-[10px] text-gray-500 font-mono mt-1">OFFICIAL PLAYER PORTRAIT</p>
-            </div>
-            <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-yellow-950 text-yellow-300 text-[10px] font-bold border border-yellow-500">
-              傳奇滿貫全壘打王者
-            </div>
-          </div>
-
-          <div class="p-3 bg-[#111111] border-l-4 border-yellow-500 mb-5 text-xs text-gray-300 italic">
-            「那一棒劃破天際，將哈棒隊的靈魂刻在文華高中的歷史巔峰。」
-          </div>
-
-          <div class="space-y-3 text-xs mb-5">
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>全壘打破壞力指標</span>
-                <span class="text-[#D4AF37] font-mono font-bold">100%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-gradient-to-r from-red-600 via-yellow-500 to-[#D4AF37]" style="width: 100%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-gray-300 font-bold mb-1">
-                <span>幹話輸出率 (傳奇神話加持)</span>
-                <span class="text-[#f3cf65] font-mono font-bold">100%</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
-                <div class="h-full bg-[#D4AF37]" style="width: 100%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="player-secret-box p-3.5 bg-[#140e11] border border-yellow-900 relative">
-            <div class="secret-locked-state text-center py-2">
-              <div class="filter blur-sm select-none text-xs text-gray-500 font-mono">
-                【機密】滿貫全壘打當天的私房對話紀錄
-              </div>
-              <button onclick="window.HotBoneAuth.openModal('login', '請先登入哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-yellow-400 hover:underline flex items-center justify-center space-x-1 mx-auto uppercase">
-                <span>🔒 登入會員解鎖獨家黑歷史</span>
-              </button>
-            </div>
-            <div class="secret-unlocked-state hidden text-xs text-yellow-300 leading-relaxed">
-              <span class="text-[10px] font-black text-black bg-yellow-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
-              <span>爆料：敲出滿貫砲前一球，據說他在打擊區心裡想的其實是晚上要吃哪一家火鍋！</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-yellow-950 text-yellow-300 border border-yellow-700">#滿貫神話</span>
-          <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#文華史冊</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       NPB 規格通用頁尾 (Multi-column Footer)
-       ========================================== -->
-  <footer class="mt-auto bg-[#0E0A0C] border-t-2 border-[#D4AF37] text-gray-400 text-sm">
-    <div class="bg-[#1A1416] border-b border-gray-800 py-4 px-4 text-center">
-      <span class="text-xs sm:text-sm font-black text-[#D4AF37] tracking-widest uppercase font-bebas">
-        HOTBONE BASEBALL CLUB // 揮灑費洛蒙汗汁，生氣勃勃走出校園！
-      </span>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
-      <div class="space-y-4">
-        <div class="flex items-center space-x-3">
-          <img src="assets/images/logo-emblem.png" alt="HotBone Logo" class="w-10 h-10 object-contain">
-          <div>
-            <span class="text-xl font-black text-[#D4AF37] font-bebas tracking-wider block">HOTBONE</span>
-            <span class="text-[10px] text-gray-400 font-bold block -mt-1">文華哈棒隊 官方網站</span>
-          </div>
-        </div>
-        <p class="text-xs text-gray-400 leading-relaxed">
-          文華高中第 14 屆校友業餘棒球隊。以球會友的幹話集散地，逆風小人物的熱血逆襲，非正經職棒多元宇宙。
+        <h1 class="text-4xl sm:text-6xl font-black text-white font-headline uppercase tracking-tight">
+          文華哈棒隊 選手名鑑
+        </h1>
+        <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+          比照日本職棒 (NPB) 規格建立的球員卡牌檔案庫！登入免費會員即可解鎖每位隊員的獨家黑歷史爆料！
         </p>
-        <div class="pt-2 flex items-center space-x-3 text-gray-400">
-          <a href="https://www.instagram.com/hotbone_whsh" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition" title="Instagram">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/whshhotboner" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition" title="Facebook">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.595 0 9 1.583 9 4.615V8z"/></svg>
-          </a>
-          <a href="https://open.firstory.me/user/hotbone/episodes" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition" title="Firstory Podcast">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5v-4a7 7 0 1 1 14 0v4h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/></svg>
-          </a>
-        </div>
       </div>
+    </section>
 
-      <div class="space-y-3">
-        <h4 class="text-xs font-black text-[#D4AF37] uppercase tracking-wider font-mono border-l-2 border-[#800020] pl-2">
-          TEAM & SCHEDULE // 球隊與賽事
-        </h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="index.html" class="hover:text-[#D4AF37] transition">門戶首頁 (Top)</a></li>
-          <li><a href="roster.html" class="hover:text-[#D4AF37] transition">選手名鑑 (Roster)</a></li>
-          <li><a href="legends.html" class="hover:text-[#D4AF37] transition">賽程與戰報 (Schedule)</a></li>
-          <li><a href="meet_the_team.html" class="hover:text-[#D4AF37] transition">文華怡園球場 (Stadium Guide)</a></li>
-        </ul>
-      </div>
-
-      <div class="space-y-3">
-        <h4 class="text-xs font-black text-[#D4AF37] uppercase tracking-wider font-mono border-l-2 border-[#800020] pl-2">
-          FAN CLUB & MEDIA // 俱樂部與媒體
-        </h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="meet_the_team.html#fanclub" class="hover:text-[#D4AF37] transition">哈棒兄弟會 (Fan Club)</a></li>
-          <li><a href="legends.html#podcast" class="hover:text-[#D4AF37] transition">官方 Podcast《文華哈棒隊》</a></li>
-          <li><a href="legends.html#91boner" class="hover:text-[#D4AF37] transition">91Boner 搖滾龐克聯名專區</a></li>
-          <li><a href="profile.html" class="hover:text-[#D4AF37] transition">費洛蒙會員通行證</a></li>
-        </ul>
-      </div>
-
-      <div class="space-y-3">
-        <h4 class="text-xs font-black text-[#D4AF37] uppercase tracking-wider font-mono border-l-2 border-[#800020] pl-2">
-          BAYSTORE & SECRET // 商城與合作
-        </h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="merch.html" class="hover:text-[#D4AF37] transition">HOTBONE BAYSTORE 官方商城</a></li>
-          <li><a href="merch.html#secret" class="hover:text-red-400 transition">老司機深夜專欄 (18+)</a></li>
-          <li><a href="meet_the_team.html#contact" class="hover:text-[#D4AF37] transition">發射費洛蒙 (Contact Us)</a></li>
-        </ul>
+    <!-- 位置切換篩選器 -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <div class="flex flex-wrap items-center justify-center gap-3" role="group" aria-label="球員分類篩選">
+        <button type="button" aria-pressed="true" class="roster-filter-btn px-6 py-2.5 text-xs sm:text-sm font-black tracking-wider uppercase border-2 border-[#D4AF37] bg-[#800020] text-[#D4AF37] transition shadow-[2px_2px_0px_0px_#D4AF37]" data-filter="all">
+          全體成員 (ALL)
+        </button>
+        <button type="button" aria-pressed="false" class="roster-filter-btn px-6 py-2.5 text-xs sm:text-sm font-black tracking-wider uppercase border-2 border-gray-700 bg-[#1A1416] text-gray-400 hover:text-white transition" data-filter="starters">
+          先發打線 (STARTERS)
+        </button>
+        <button type="button" aria-pressed="false" class="roster-filter-btn px-6 py-2.5 text-xs sm:text-sm font-black tracking-wider uppercase border-2 border-gray-700 bg-[#1A1416] text-gray-400 hover:text-white transition" data-filter="bullpen">
+          牛棚幹話特攻 (BULLPEN)
+        </button>
+        <button type="button" aria-pressed="false" class="roster-filter-btn px-6 py-2.5 text-xs sm:text-sm font-black tracking-wider uppercase border-2 border-gray-700 bg-[#1A1416] text-gray-400 hover:text-white transition" data-filter="legends">
+          傳奇殿堂 (HALL OF FAME)
+        </button>
       </div>
     </div>
 
-    <div class="border-t border-gray-900 py-6 px-4">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500">
-        <div>
-          © 2026 HOTBONE Baseball Club. All Rights Reserved. 文華哈棒隊 版權所有
-        </div>
-        <div class="font-mono text-[11px] text-gray-600">
-          Official Domain: <a href="https://hot-bone.com" class="text-yellow-500/80 hover:text-yellow-400">hot-bone.com</a> ✕ Hosted on GitHub Pages
-        </div>
+    <!-- 選手名鑑卡牌網格 (使用真實 NPB SVG 選手徽章 + 篩選自動重排) -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="選手卡片清單">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8" id="roster-grid">
+
+        <!-- Card 1: Angus 隊長 (#01) -->
+        <article class="player-card-item npb-card p-6 flex flex-col justify-between col-span-12 lg:col-span-8 border-2 border-[#D4AF37]" data-category="starters">
+          <div class="npb-jersey-number" aria-hidden="true">#01</div>
+
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="npb-badge-burgundy text-xs">CAPTAIN // 隊長</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">Angus 隊長</h2>
+                <p class="text-xs text-gray-400 font-mono">NO.01 ✕ 精神領袖 ✕ 費洛蒙調度官</p>
+              </div>
+              <div class="text-3xl font-black text-[#D4AF37] font-bebas">#01</div>
+            </div>
+
+            <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
+              <img src="assets/images/avatar-01.svg" alt="#01 Angus 隊長背號徽章" class="h-44 w-44 object-contain">
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-[#800020] text-[#D4AF37] text-[10px] font-bold border border-[#D4AF37]/40">
+                全體爭寵核心領袖
+              </div>
+            </div>
+
+            <blockquote class="p-3 bg-[#111111] border-l-4 border-[#D4AF37] mb-5 text-xs text-gray-300 italic">
+              「棒球只是藉口，只要群組還在吵架，哈棒隊就永遠生氣勃勃！」
+            </blockquote>
+
+            <div class="space-y-3 text-xs mb-5">
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>費洛蒙調度指標</span>
+                  <span class="text-[#D4AF37] font-mono font-bold">99%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-gradient-to-r from-[#800020] to-[#D4AF37]" style="width: 99%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>幹話輸出率 (群組製造內鬥)</span>
+                  <span class="text-[#f3cf65] font-mono font-bold">98%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-[#D4AF37]" style="width: 98%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-secret-box p-3.5 bg-[#140e11] border border-[#800020] relative">
+              <div class="secret-locked-state text-center py-2">
+                <div class="filter blur-sm select-none text-xs text-gray-500 font-mono" aria-hidden="true">
+                  【機密】此處記載 Angus 隊長的深夜黑歷史與爭寵語錄
+                </div>
+                <button type="button" onclick="window.HotBoneAuth.openModal('login', '請先登入免費哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-[#D4AF37] hover:underline mx-auto uppercase">
+                  [LOCKED] 登入會員解鎖獨家黑歷史
+                </button>
+              </div>
+              <div class="secret-unlocked-state hidden text-xs text-[#f3cf65] leading-relaxed">
+                <span class="text-[10px] font-black text-black bg-[#D4AF37] px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
+                <span>爆料：據說只要被隊長稱讚球技，當天晚上群組被洗版爭寵的機率高達 99%！</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#800020] text-[#D4AF37] border border-[#D4AF37]">#群組核心</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#創隊元老</span>
+          </div>
+        </article>
+
+        <!-- Card 2: 蔡仲 (#07) -->
+        <article class="player-card-item npb-card p-6 flex flex-col justify-between col-span-12 lg:col-span-4" data-category="starters">
+          <div class="npb-jersey-number" aria-hidden="true">#07</div>
+
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="npb-badge-gold text-xs">UNBURNT // 不焚者</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">蔡仲</h2>
+                <p class="text-xs text-gray-400 font-mono">NO.07 ✕ 內野鐵壁 ✕ 靈魂支柱</p>
+              </div>
+              <div class="text-3xl font-black text-[#D4AF37] font-bebas">#07</div>
+            </div>
+
+            <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
+              <img src="assets/images/avatar-07.svg" alt="#07 不焚者蔡仲背號徽章" class="h-44 w-44 object-contain">
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-blue-900 text-blue-200 text-[10px] font-bold border border-blue-400/50">
+                守備率 100% 鋼鐵內野
+              </div>
+            </div>
+
+            <blockquote class="p-3 bg-[#111111] border-l-4 border-blue-500 mb-5 text-xs text-gray-300 italic">
+              「人在球在，棒在魂在！火燒不毀的哈棒鋼鐵防線。」
+            </blockquote>
+
+            <div class="space-y-3 text-xs mb-5">
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>防守抗壓指標</span>
+                  <span class="text-blue-400 font-mono font-bold">97%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-blue-600" style="width: 97%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>幹話輸出率 (冷面內野吐嘈)</span>
+                  <span class="text-blue-300 font-mono font-bold">95%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-blue-400" style="width: 95%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-secret-box p-3.5 bg-[#140e11] border border-blue-900 relative">
+              <div class="secret-locked-state text-center py-2">
+                <div class="filter blur-sm select-none text-xs text-gray-500 font-mono" aria-hidden="true">
+                  【機密】不焚者蔡仲在群組內的私密抗火語錄
+                </div>
+                <button type="button" onclick="window.HotBoneAuth.openModal('login', '請先登入免費哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-blue-400 hover:underline mx-auto uppercase">
+                  [LOCKED] 登入會員解鎖獨家黑歷史
+                </button>
+              </div>
+              <div class="secret-unlocked-state hidden text-xs text-blue-300 leading-relaxed">
+                <span class="text-[10px] font-black text-black bg-blue-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
+                <span>爆料：號稱不焚者，但只要提到隊友失誤，內心的怒火比球場正午太陽還烈！</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-blue-950 text-blue-300 border border-blue-800">#不焚者</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#二壘鐵閘</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Zizen (#10) -->
+        <article class="player-card-item npb-card p-6 flex flex-col justify-between col-span-12 md:col-span-6 lg:col-span-4" data-category="starters">
+          <div class="npb-jersey-number" aria-hidden="true">#10</div>
+
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="npb-badge-burgundy text-xs">PHEROMONE // 費洛蒙擔當</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">Zizen</h2>
+                <p class="text-xs text-gray-400 font-mono">NO.10 ✕ 中外野手 ✕ 浪子哲學家</p>
+              </div>
+              <div class="text-3xl font-black text-[#D4AF37] font-bebas">#10</div>
+            </div>
+
+            <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
+              <img src="assets/images/avatar-10.svg" alt="#10 Zizen 背號徽章" class="h-44 w-44 object-contain">
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-pink-900 text-pink-200 text-[10px] font-bold border border-pink-400/50">
+                女粉競爭防守率 100%
+              </div>
+            </div>
+
+            <blockquote class="p-3 bg-[#111111] border-l-4 border-pink-500 mb-5 text-xs text-gray-300 italic">
+              「給女生空間讓她們競爭一下，球場也是如此。」
+            </blockquote>
+
+            <div class="space-y-3 text-xs mb-5">
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>費洛蒙擴散半徑</span>
+                  <span class="text-pink-400 font-mono font-bold">100%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-gradient-to-r from-purple-600 to-pink-500" style="width: 100%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>幹話輸出率 (浪子戀愛講堂)</span>
+                  <span class="text-pink-300 font-mono font-bold">98%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-pink-500" style="width: 98%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-secret-box p-3.5 bg-[#140e11] border border-pink-900 relative">
+              <div class="secret-locked-state text-center py-2">
+                <div class="filter blur-sm select-none text-xs text-gray-500 font-mono" aria-hidden="true">
+                  【機密】Zizen 私藏外野泡妞心理學講義
+                </div>
+                <button type="button" onclick="window.HotBoneAuth.openModal('login', '請先登入免費哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-pink-400 hover:underline mx-auto uppercase">
+                  [LOCKED] 登入會員解鎖獨家黑歷史
+                </button>
+              </div>
+              <div class="secret-unlocked-state hidden text-xs text-pink-300 leading-relaxed">
+                <span class="text-[10px] font-black text-black bg-pink-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
+                <span>爆料：外野接球時一定要撥頭髮，據統計此動作能讓防守吸睛度瞬間增加 300%！</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-pink-950 text-pink-300 border border-pink-800">#浪子哲學</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#外野長傳</span>
+          </div>
+        </article>
+
+        <!-- Card 4: 彥文 (#69) -->
+        <article class="player-card-item npb-card p-6 flex flex-col justify-between col-span-12 md:col-span-6 lg:col-span-4" data-category="bullpen">
+          <div class="npb-jersey-number" aria-hidden="true">#69</div>
+
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="npb-badge-gold text-xs">PYTHON // 大蟒蛇</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">彥文</h2>
+                <p class="text-xs text-gray-400 font-mono">NO.69 ✕ 指定打擊 ✕ 深夜專欄主編</p>
+              </div>
+              <div class="text-3xl font-black text-[#D4AF37] font-bebas">#69</div>
+            </div>
+
+            <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
+              <img src="assets/images/avatar-69.svg" alt="#69 大蟒蛇彥文背號徽章" class="h-44 w-44 object-contain">
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-purple-900 text-purple-200 text-[10px] font-bold border border-purple-400/50">
+                18+ 老司機認證打者
+              </div>
+            </div>
+
+            <blockquote class="p-3 bg-[#111111] border-l-4 border-purple-500 mb-5 text-xs text-gray-300 italic">
+              「未滿 18 歲請由大蟒蛇陪同觀看！直視最狂野的棒球秘密。」
+            </blockquote>
+
+            <div class="space-y-3 text-xs mb-5">
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>老司機威力指標</span>
+                  <span class="text-purple-400 font-mono font-bold">99%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-purple-600" style="width: 99%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>幹話輸出率 (深夜諮商威力)</span>
+                  <span class="text-purple-300 font-mono font-bold">96%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-purple-400" style="width: 96%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-secret-box p-3.5 bg-[#140e11] border border-purple-900 relative">
+              <div class="secret-locked-state text-center py-2">
+                <div class="filter blur-sm select-none text-xs text-gray-500 font-mono" aria-hidden="true">
+                  【機密】大蟒蛇彥文深夜私房重裝武力解析
+                </div>
+                <button type="button" onclick="window.HotBoneAuth.openModal('login', '請先登入免費哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-purple-400 hover:underline mx-auto uppercase">
+                  [LOCKED] 登入會員解鎖獨家黑歷史
+                </button>
+              </div>
+              <div class="secret-unlocked-state hidden text-xs text-purple-300 leading-relaxed">
+                <span class="text-[10px] font-black text-black bg-purple-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
+                <span>爆料：深夜專欄所有稿件均在凌晨兩點揮棒後親筆撰寫，費洛蒙濃度完全破表！</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-purple-950 text-purple-300 border border-purple-800">#深夜專欄</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#核彈重砲</span>
+          </div>
+        </article>
+
+        <!-- Card 5: 阿昕 & 張BO (#23 / #88) -->
+        <article class="player-card-item npb-card p-6 flex flex-col justify-between col-span-12 md:col-span-12 lg:col-span-4" data-category="bullpen">
+          <div class="npb-jersey-number text-7xl" aria-hidden="true">#23/88</div>
+
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="npb-badge-burgundy text-xs">TACTICS // 吐槽雙煞</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">阿昕 &amp; 張BO</h2>
+                <p class="text-xs text-gray-400 font-mono">NO.23 / NO.88 ✕ 戰術分析 ✕ 無情吐槽</p>
+              </div>
+              <div class="text-2xl font-black text-[#D4AF37] font-bebas">#23/#88</div>
+            </div>
+
+            <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
+              <img src="assets/images/avatar-23.svg" alt="#23/#88 阿昕與張BO背號徽章" class="h-44 w-44 object-contain">
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-emerald-900 text-emerald-200 text-[10px] font-bold border border-emerald-400/50">
+                官方 Podcast 吐槽主力
+              </div>
+            </div>
+
+            <blockquote class="p-3 bg-[#111111] border-l-4 border-emerald-500 mb-5 text-xs text-gray-300 italic">
+              「專門精準戳破直男幻覺，無情吐槽但球打得比誰都認真。」
+            </blockquote>
+
+            <div class="space-y-3 text-xs mb-5">
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>毒舌命中率指標</span>
+                  <span class="text-emerald-400 font-mono font-bold">100%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-emerald-500" style="width: 100%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>幹話輸出率 (連環吐槽火力)</span>
+                  <span class="text-emerald-300 font-mono font-bold">97%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-emerald-400" style="width: 97%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-secret-box p-3.5 bg-[#140e11] border border-emerald-900 relative">
+              <div class="secret-locked-state text-center py-2">
+                <div class="filter blur-sm select-none text-xs text-gray-500 font-mono" aria-hidden="true">
+                  【機密】雙煞未公開的無情吐槽金句手稿
+                </div>
+                <button type="button" onclick="window.HotBoneAuth.openModal('login', '請先登入免費哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-emerald-400 hover:underline mx-auto uppercase">
+                  [LOCKED] 登入會員解鎖獨家黑歷史
+                </button>
+              </div>
+              <div class="secret-unlocked-state hidden text-xs text-emerald-300 leading-relaxed">
+                <span class="text-[10px] font-black text-black bg-emerald-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
+                <span>爆料：每次賽後檢討會，吐槽隊友字數永遠是技術分析字數的 10 倍以上！</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">#無情吐槽</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#戰術首席</span>
+          </div>
+        </article>
+
+        <!-- Card 6: 陳言愈 (#99) -->
+        <article class="player-card-item npb-card p-6 sm:p-8 flex flex-col justify-between col-span-12 border-2 border-yellow-500 shadow-[6px_6px_0px_0px_#800020]" data-category="legends">
+          <div class="npb-jersey-number" aria-hidden="true">#99</div>
+
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="npb-badge-gold text-xs">HALL OF FAME // 傳奇</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white font-headline mt-1.5">陳言愈</h2>
+                <p class="text-xs text-gray-400 font-mono">NO.99 ✕ 滿貫傳奇 ✕ 永恆神話</p>
+              </div>
+              <div class="text-3xl font-black text-[#D4AF37] font-bebas">#99</div>
+            </div>
+
+            <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center relative overflow-hidden mb-5">
+              <img src="assets/images/avatar-99.svg" alt="#99 傳奇陳言愈背號徽章" class="h-44 w-44 object-contain">
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 bg-yellow-950 text-yellow-300 text-[10px] font-bold border border-yellow-500">
+                傳奇滿貫全壘打王者
+              </div>
+            </div>
+
+            <blockquote class="p-3 bg-[#111111] border-l-4 border-yellow-500 mb-5 text-xs text-gray-300 italic">
+              「那一棒劃破天際，將哈棒隊的靈魂刻在文華高中的歷史巔峰。」
+            </blockquote>
+
+            <div class="space-y-3 text-xs mb-5">
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>全壘打破壞力指標</span>
+                  <span class="text-[#D4AF37] font-mono font-bold">100%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-gradient-to-r from-red-600 via-yellow-500 to-[#D4AF37]" style="width: 100%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-gray-300 font-bold mb-1">
+                  <span>幹話輸出率 (傳奇神話加持)</span>
+                  <span class="text-[#f3cf65] font-mono font-bold">100%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-800 border border-gray-700">
+                  <div class="h-full bg-[#D4AF37]" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-secret-box p-3.5 bg-[#140e11] border border-yellow-900 relative">
+              <div class="secret-locked-state text-center py-2">
+                <div class="filter blur-sm select-none text-xs text-gray-500 font-mono" aria-hidden="true">
+                  【機密】滿貫全壘打當天的私房對話紀錄
+                </div>
+                <button type="button" onclick="window.HotBoneAuth.openModal('login', '請先登入免費哈棒會員以解鎖隊員獨家秘辛！')" class="mt-2 text-xs font-black text-yellow-400 hover:underline mx-auto uppercase">
+                  [LOCKED] 登入會員解鎖獨家黑歷史
+                </button>
+              </div>
+              <div class="secret-unlocked-state hidden text-xs text-yellow-300 leading-relaxed">
+                <span class="text-[10px] font-black text-black bg-yellow-400 px-1.5 py-0.5 font-mono mr-1">SECRET UNLOCKED</span>
+                <span>爆料：敲出滿貫砲前一球，據說他在打擊區心裡想的其實是晚上要吃哪一家火鍋！</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-gray-800 flex flex-wrap gap-2 relative z-10">
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-yellow-950 text-yellow-300 border border-yellow-700">#滿貫神話</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#1A1416] text-gray-300 border border-gray-700">#文華史冊</span>
+          </div>
+        </article>
+
       </div>
-    </div>
-  </footer>
+    </section>
 
-  <!-- 全站通用 Supabase 會員認證彈窗 (Auth Modal) -->
-  <div id="auth-modal" class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="bg-[#1A1416] border-2 border-[#D4AF37] w-full max-w-md p-6 sm:p-8 shadow-2xl relative">
-      <button id="auth-modal-close" class="absolute top-4 right-4 text-gray-400 hover:text-white p-2 hover:bg-gray-800 transition">✕</button>
+  </main>
 
-      <div class="text-center mb-6">
-        <img src="assets/images/logo-emblem.png" alt="HotBone" class="w-12 h-12 mx-auto mb-2">
-        <h3 id="auth-modal-title" class="text-2xl font-black text-white font-headline">哈棒會員登入</h3>
-        <p id="auth-modal-prompt" class="text-xs text-[#D4AF37] mt-1 bg-[#800020]/60 py-1 px-3 inline-block hidden font-bold border border-[#D4AF37]/50"></p>
-      </div>
+  <div id="site-footer"></div>
 
-      <div id="auth-error-msg" class="hidden mb-4 p-3 bg-red-950/80 border border-red-500 text-red-200 text-xs text-center"></div>
-
-      <div class="flex border-b border-gray-800 mb-6">
-        <button id="tab-login-btn" class="flex-1 py-2 text-sm font-bold text-[#D4AF37] border-b-2 border-[#D4AF37] bg-[#800020]/30 transition">會員登入</button>
-        <button id="tab-register-btn" class="flex-1 py-2 text-sm font-bold text-gray-400 border-b-2 border-transparent hover:text-white transition">免費註冊</button>
-      </div>
-
-      <div class="mb-6">
-        <button id="google-login-btn" type="button" class="w-full py-3 px-4 bg-white hover:bg-gray-100 text-gray-900 font-bold text-sm flex items-center justify-center space-x-3 shadow-md transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-          </svg>
-          <span>使用 Google 帳號一鍵登入</span>
-        </button>
-      </div>
-
-      <div class="relative flex py-2 items-center mb-6">
-        <div class="flex-grow border-t border-gray-800"></div>
-        <span class="flex-shrink mx-4 text-gray-500 text-xs uppercase font-mono">OR EMAIL</span>
-        <div class="flex-grow border-t border-gray-800"></div>
-      </div>
-
-      <form id="auth-login-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">電子信箱 (Email)</label>
-          <input type="email" id="login-email" required placeholder="your@email.com" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">密碼</label>
-          <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <button type="submit" class="w-full py-3 bg-[#800020] text-[#D4AF37] font-bold text-sm border border-[#D4AF37] hover:bg-[#9d1135] transition shadow-lg">
-          登入哈棒會員
-        </button>
-      </form>
-
-      <form id="auth-register-form" class="space-y-4 hidden">
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">球友暱稱 / 綽號</label>
-          <input type="text" id="register-nickname" required placeholder="例如：文華大谷翔平" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">電子信箱 (Email)</label>
-          <input type="email" id="register-email" required placeholder="your@email.com" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">設定密碼 (至少6碼)</label>
-          <input type="password" id="register-password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <button type="submit" class="w-full py-3 bg-[#800020] text-[#D4AF37] font-bold text-sm border border-[#D4AF37] hover:bg-[#9d1135] transition shadow-lg">
-          免費註冊加入
-        </button>
-      </form>
-
-    </div>
-  </div>
-
-  <!-- Scripts -->
+  <script src="assets/js/layout.js"></script>
   <script src="assets/js/supabase-auth.js"></script>
   <script src="assets/js/main.js"></script>
 </body>

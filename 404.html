@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 界外球！找不到頁面 | HotBone 文華哈棒隊</title>
+  <base href="/">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/images/logo-emblem.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-[#111111] text-gray-100 min-h-screen flex flex-col antialiased selection:bg-[#800020] selection:text-[#D4AF37] bg-baseball-texture font-sans">
+
+  <div id="site-header"
+       data-utility-badge="FOUL BALL // 404"
+       data-utility-label="主審判決："
+       data-utility-text="這顆球飛出界外了！請回到文華怡園主場重新上壘">
+  </div>
+
+  <main id="main-content" class="flex-grow flex items-center justify-center px-4 py-20">
+    <div class="npb-card p-8 sm:p-12 max-w-xl w-full text-center border-2 border-[#D4AF37] bg-[#1A1416]">
+      <span class="npb-badge-burgundy text-xs">FOUL BALL // ERROR 404</span>
+      <div class="font-bebas text-8xl sm:text-9xl text-[#D4AF37] leading-none mt-4">404</div>
+      <h1 class="text-2xl sm:text-3xl font-black text-white font-headline mt-2">
+        界外球！找不到這個頁面
+      </h1>
+      <p class="text-xs sm:text-sm text-gray-400 mt-3 leading-relaxed">
+        您要尋找的球路飛出場外了，可能是網址輸入錯誤或頁面已重新編排。
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="index.html" class="px-6 py-3 bg-[#800020] text-[#D4AF37] border-2 border-[#D4AF37] text-xs font-black uppercase tracking-wider hover:bg-[#9d1135] transition">
+          回到門戶首頁 ➔
+        </a>
+        <a href="roster.html" class="px-6 py-3 bg-[#111111] text-gray-200 border border-gray-700 hover:border-[#D4AF37] hover:text-[#D4AF37] text-xs font-black uppercase tracking-wider transition">
+          查看選手名鑑
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/supabase-auth.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

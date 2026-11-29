@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="capGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="#140e10"/>
+  <circle cx="100" cy="100" r="80" fill="url(#capGlow)"/>
+  
+  <!-- Visor / Brim -->
+  <path d="M 40,125 C 40,125 70,145 130,140 C 165,137 175,126 175,126 C 175,126 150,152 110,154 C 65,156 35,130 40,125 Z" 
+        fill="#800020" stroke="#D4AF37" stroke-width="2"/>
+  
+  <!-- Crown of the Cap -->
+  <path d="M 50,122 C 52,75 80,55 110,55 C 145,55 165,85 168,122 Z" 
+        fill="#1A1416" stroke="#D4AF37" stroke-width="2.5"/>
+  
+  <!-- Seam Lines -->
+  <path d="M 110,55 Q 108,85 105,122" stroke="#800020" stroke-width="2" fill="none"/>
+  <path d="M 110,55 Q 85,80 65,118" stroke="#800020" stroke-width="1.5" fill="none"/>
+  <path d="M 110,55 Q 135,80 155,118" stroke="#800020" stroke-width="1.5" fill="none"/>
+  
+  <!-- Squatchee (Button on top) -->
+  <ellipse cx="110" cy="55" rx="6" ry="4" fill="#D4AF37"/>
+  
+  <!-- Embroidered Logo Badge on front -->
+  <rect x="90" y="80" width="36" height="24" fill="#800020" stroke="#f3cf65" stroke-width="1.5"/>
+  <text x="108" y="96" text-anchor="middle" fill="#D4AF37" font-family="'Impact', 'Bebas Neue', sans-serif" font-size="12" font-weight="900" letter-spacing="1">HB</text>
+</svg>

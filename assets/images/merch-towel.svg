@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="towelGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#800020" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="#140e10"/>
+  <circle cx="100" cy="100" r="80" fill="url(#towelGlow)"/>
+  
+  <!-- Towel folded/banner shape -->
+  <rect x="25" y="70" width="150" height="60" fill="#800020" stroke="#D4AF37" stroke-width="2.5"/>
+  <line x1="30" y1="75" x2="170" y2="75" stroke="#f3cf65" stroke-width="1.5"/>
+  <line x1="30" y1="125" x2="170" y2="125" stroke="#f3cf65" stroke-width="1.5"/>
+  
+  <!-- Golden Jacquard Text -->
+  <text x="100" y="103" text-anchor="middle" fill="#D4AF37" font-family="'Impact', 'Bebas Neue', sans-serif" font-size="16" font-weight="900" letter-spacing="2">生氣勃勃走出校園</text>
+  <text x="100" y="118" text-anchor="middle" fill="#f3cf65" font-family="'Arial Black', sans-serif" font-size="8" font-weight="900" letter-spacing="1">HOTBONE CHEER TOWEL</text>
+</svg>

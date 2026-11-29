@@ -2,13 +2,12 @@
 
 /* ==========================================================================
    HotBone 文華哈棒隊 - NPB 日本職棒 (橫濱 DeNA 灣星隊規格) 官方設計系統
-   品牌主色：勃根地酒紅 #800020 (取代 DeNA Blue)
-   品牌輔色：閃耀暗金 #D4AF37 (取代 DeNA Gold)
-   底色與表面：暗夜黑 #111111 搭配高質感灰黑 #1A1416
+   風格：High-Contrast NPB Professional Sports Portal × Street Poster Neo-Brutalism
+   品牌主色：勃根地酒紅 #800020
+   品牌輔色：閃耀暗金 #D4AF37
+   底色與表面：暗夜黑 #111111 搭配深炭黑 #1A1416
+   註：Google Fonts 改由各頁 <head> 透過 <link rel="preconnect"> 與有效字重載入
    ========================================================================== */
-
-/* Google Fonts 載入 */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;600;700;900&display=swap');
 
 :root {
   --hb-burgundy: #800020;
@@ -23,14 +22,41 @@
   --hb-border-gold: #D4AF37;
 }
 
+/* 全站基礎設定 */
 body {
   font-family: 'Noto Sans TC', 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--hb-dark);
   color: #f3f4f6;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hb-burgundy) var(--hb-dark);
 }
 
-/* 經典美式棒球與 NPB 字體 */
+/* 無障礙跳至主內容連結 */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  background-color: var(--hb-gold);
+  color: var(--hb-dark);
+  padding: 0.5rem 1rem;
+  font-weight: 900;
+  font-size: 0.75rem;
+  border: 2px solid var(--hb-burgundy);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* 鍵盤無障礙聚焦外框 (WCAG AA) */
+:focus-visible {
+  outline: 2px solid var(--hb-gold) !important;
+  outline-offset: 2px !important;
+}
+
+/* 1. 經典美式棒球與 NPB 字體系統 */
 .font-bebas {
   font-family: 'Bebas Neue', 'Impact', 'Oswald', sans-serif;
   letter-spacing: 0.05em;
@@ -39,6 +65,7 @@ body {
 .font-sport {
   font-family: 'Bebas Neue', 'Oswald', 'Montserrat', sans-serif;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .font-headline {
@@ -46,7 +73,21 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* DeNA 風格主視覺巨型文字外框 (Stroke Text) */
+.font-mono-zine {
+  font-family: 'Space Mono', monospace;
+}
+
+/* 2. 導覽列 Active 狀態統一控制（不受子層文字色覆蓋） */
+.nav-link.is-active {
+  border-bottom: 2px solid var(--hb-gold);
+}
+
+.nav-link.is-active .nav-label-zh,
+.nav-link.is-active .nav-label-en {
+  color: var(--hb-gold) !important;
+}
+
+/* 3. DeNA 風格主視覺巨型文字外框 (Stroke Text) */
 .text-stroke-gold {
   -webkit-text-stroke: 1.5px #D4AF37;
   color: transparent;
@@ -57,38 +98,37 @@ body {
   color: transparent;
 }
 
-/* NPB 職棒俐落卡牌硬邊框 (取代平滑 AI 圓角) */
-.npb-card {
-  background-color: var(--hb-surface);
-  border: 2px solid var(--hb-gold);
-  border-radius: 2px;
-  position: relative;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-}
-
-.npb-card:hover {
-  transform: translateY(-4px);
-  border-color: #f3cf65;
-  box-shadow: 0 12px 30px rgba(128, 0, 32, 0.5), 0 0 20px rgba(212, 175, 55, 0.25);
-}
-
-/* 相容既有 retro-card 類別 */
+/* 4. NPB 職棒俐落卡牌硬邊框與 Neo-Brutalism 實體下壓陰影 */
+.npb-card,
 .retro-card {
   background-color: var(--hb-surface);
-  border: 2px solid rgba(212, 175, 55, 0.4);
-  border-radius: 2px;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  border: 2px solid var(--hb-gold);
+  border-radius: 0px;
+  box-shadow: 4px 4px 0px 0px var(--hb-burgundy);
   position: relative;
   overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease;
 }
 
+.npb-card:hover,
 .retro-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--hb-gold);
-  box-shadow: 0 12px 28px rgba(128, 0, 32, 0.45), 0 0 15px rgba(212, 175, 55, 0.25);
+  transform: translate(-2px, -2px);
+  border-color: #f3cf65;
+  box-shadow: 6px 6px 0px 0px var(--hb-burgundy-light);
 }
 
-/* 高對比職棒斜角標籤 (NPB Slanted Pill / Badges) */
+/* 5. Neo-Brutalism 下壓實體陰影工具類 */
+.shadow-brutal-burgundy {
+  box-shadow: 4px 4px 0px 0px var(--hb-burgundy) !important;
+}
+
+.shadow-brutal-gold {
+  box-shadow: 4px 4px 0px 0px var(--hb-gold) !important;
+}
+
+/* 6. 高對比職棒斜角標籤 (NPB Badges) */
 .npb-badge-gold {
   display: inline-flex;
   align-items: center;
@@ -100,7 +140,7 @@ body {
   background-color: #D4AF37;
   color: #111111;
   text-transform: uppercase;
-  border-radius: 2px;
+  border-radius: 0px;
 }
 
 .npb-badge-burgundy {
@@ -115,20 +155,20 @@ body {
   color: #D4AF37;
   border: 1px solid #D4AF37;
   text-transform: uppercase;
-  border-radius: 2px;
+  border-radius: 0px;
 }
 
 .npb-skew-label {
   display: inline-block;
   transform: skewX(-12deg);
-  border-radius: 1px;
+  border-radius: 0px;
 }
 
 .npb-skew-label > * {
   transform: skewX(12deg);
 }
 
-/* DeNA 背號浮水印 (Giant Athletic Jersey Watermark) */
+/* 7. DeNA 背號浮水印 (Giant Athletic Jersey Watermark) */
 .npb-jersey-number {
   position: absolute;
   right: -0.5rem;
@@ -143,7 +183,7 @@ body {
   z-index: 0;
 }
 
-/* 復古運動風斜線條紋背景 (球場紋理) */
+/* 8. 復古運動風背景 (球場紋理) */
 .bg-vintage-stripes {
   background-color: #111111;
   background-image: repeating-linear-gradient(
@@ -161,11 +201,11 @@ body {
   background-size: 24px 24px;
 }
 
-/* 職棒賽事看板 (Scoreboard Widget) 專用樣式 */
+/* 9. 職棒賽事看板 (Scoreboard Widget) */
 .scoreboard-box {
   background: linear-gradient(180deg, #1f1418 0%, #140d10 100%);
   border: 2px solid #D4AF37;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(212, 175, 55, 0.3);
+  box-shadow: 4px 4px 0px 0px #800020;
 }
 
 .scoreboard-led {
@@ -173,10 +213,10 @@ body {
   font-size: 2.25rem;
   letter-spacing: 0.06em;
   color: #f3cf65;
-  text-shadow: 0 0 10px rgba(243, 207, 101, 0.6);
+  text-shadow: 2px 2px 0px #4a0013;
 }
 
-/* 無縫跑馬燈 (Seamless Marquee) */
+/* 10. 無縫跑馬燈 (Seamless Marquee) */
 .marquee-wrapper {
   display: flex;
   overflow: hidden;
@@ -209,7 +249,34 @@ body {
   animation-play-state: paused !important;
 }
 
-/* 老司機秘密專欄解鎖模糊效果 */
+/* 11. 篩選進場動畫 (修復既有 animate-fadeIn 類別) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 12. 警戒黑黃斑馬紋 (Hazard Tape) */
+.bg-hazard-tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15,
+    #facc15 12px,
+    #000000 12px,
+    #000000 24px
+  );
+}
+
+/* 13. 老司機秘密專欄解鎖狀態 */
 .secret-locked .secret-content-inner {
   filter: blur(16px);
   user-select: none;
@@ -222,39 +289,44 @@ body {
   pointer-events: auto;
 }
 
-/* 彩虹文字漸層保留 */
-.rainbow-gradient-text {
-  background: linear-gradient(90deg, #D4AF37, #ff6b6b, #D4AF37, #ff9f43, #D4AF37);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: rainbow-shift 6s linear infinite;
-}
-
-@keyframes rainbow-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* 自訂俐落滾動條 */
+/* 14. 自訂俐落滾動條 (WebKit) */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #111111;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #800020;
   border: 1px solid #D4AF37;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #D4AF37;
+}
+
+/* 15. 無障礙減緩動態效果 (WCAG prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-content {
+    animation: none !important;
+  }
+
+  .animate-fadeIn,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+
+  .npb-card,
+  .retro-card {
+    transition: none !important;
+  }
 }

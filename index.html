@@ -5,34 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HotBone 文華哈棒隊 | 官方網站 - NPB 橫濱 DeNA 規格門戶</title>
   <meta name="description" content="文華哈棒隊 (HotBone) 官方網站 — 揮灑費洛蒙汗汁，生氣勃勃走出校園！比照日本職棒 (NPB) 橫濱 DeNA 灣星隊門戶規格設計。">
+  <link rel="canonical" href="https://hot-bone.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hot-bone.com/">
   <meta property="og:title" content="HotBone 文華哈棒隊 | 官方網站">
   <meta property="og:description" content="揮灑費洛蒙汗汁，生氣勃勃走出校園！NPB 職棒規格門戶 ✕ 賽事看板 ✕ BAYSTORE ✕ 選手名鑑">
-  <meta property="og:image" content="assets/images/logo-banner.png">
+  <meta property="og:image" content="https://hot-bone.com/assets/images/logo-banner.png">
   <link rel="icon" type="image/png" href="assets/images/logo-emblem.png">
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Google Fonts (有效字重，避免 Oswald 900 導致 400 失效) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+
+  <!-- Tailwind CSS CDN & Shared Config -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            hb: {
-              burgundy: '#800020',
-              'burgundy-light': '#9d1135',
-              'burgundy-dark': '#4a0013',
-              gold: '#D4AF37',
-              'gold-light': '#f3cf65',
-              dark: '#111111',
-              surface: '#1A1416',
-              card: '#1F171A'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <script src="assets/js/tailwind-config.js"></script>
 
   <!-- Supabase JS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -42,788 +30,492 @@
 </head>
 <body class="bg-[#111111] text-gray-100 min-h-screen flex flex-col antialiased selection:bg-[#800020] selection:text-[#D4AF37] bg-baseball-texture font-sans">
 
-  <!-- ==========================================
-       NPB DeNA 風格頂部導覽列 (Top Header)
-       ========================================== -->
-  <header class="sticky top-0 z-50 bg-[#111111]/95 backdrop-blur-md border-b-2 border-[#D4AF37] shadow-xl">
-    
-    <!-- 頂部即時快訊與會員小工具列 (Utility Bar) -->
-    <div class="bg-[#1A1416] border-b border-[#800020]/40 text-xs py-1.5 px-4 hidden sm:block">
-      <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <div class="flex items-center space-x-3 text-gray-300">
-          <span class="npb-badge-burgundy text-[10px] py-0.5 px-2">NPB OFFICIAL PORTAL</span>
-          <span class="font-bold text-[#f3cf65]">賽事快報：</span>
-          <span class="text-gray-300">10/20 (二) 14:00 VS 華盛頓學弟隊 ＠文華怡園主場</span>
-        </div>
-        <div class="flex items-center space-x-4">
-          <a href="meet_the_team.html#fanclub" class="text-gray-300 hover:text-[#D4AF37] transition font-semibold flex items-center space-x-1">
-            <span>🏆 哈棒兄弟會 (Fan Club)</span>
-          </a>
-          <a href="merch.html" class="text-[#D4AF37] hover:text-yellow-300 font-bold flex items-center space-x-1">
-            <span>🛍️ BAYSTORE 官方商城</span>
-          </a>
-          <div class="flex items-center space-x-2.5 pl-2 border-l border-gray-700 text-gray-400">
-            <a href="https://www.instagram.com/hotbone_whsh" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition" title="Instagram">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="https://www.facebook.com/whshhotboner" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition" title="Facebook">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.595 0 9 1.583 9 4.615V8z"/></svg>
-            </a>
-            <a href="https://open.firstory.me/user/hotbone/episodes" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition" title="Firstory Podcast">
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5v-4a7 7 0 1 1 14 0v4h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 主要導覽列 (Main Navbar) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- 隊徽 Logo -->
-        <a href="index.html" class="flex items-center space-x-3.5 group">
-          <img src="assets/images/logo-emblem.png" alt="HotBone Emblem" class="w-12 h-12 object-contain group-hover:scale-105 transition-transform duration-300">
-          <div class="flex flex-col">
-            <span class="text-2xl sm:text-3xl font-black tracking-wider text-[#D4AF37] font-bebas leading-none group-hover:text-yellow-300 transition-colors">
-              HOTBONE
-            </span>
-            <span class="text-[10px] tracking-widest text-gray-400 font-bold uppercase mt-0.5">
-              文華哈棒隊 官方門戶
-            </span>
-          </div>
-        </a>
-
-        <!-- 桌面版主選單 (NPB 雙語標籤樣式) -->
-        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
-          <a href="index.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-white group-hover:text-[#D4AF37] tracking-wider">首頁</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">TOP</span>
-          </a>
-          <a href="roster.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-white group-hover:text-[#D4AF37] tracking-wider">選手名鑑</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">ROSTER</span>
-          </a>
-          <a href="legends.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-white group-hover:text-[#D4AF37] tracking-wider">賽程・傳奇</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">GAME & LORE</span>
-          </a>
-          <a href="merch.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-white group-hover:text-[#D4AF37] tracking-wider">官方商城</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">BAYSTORE</span>
-          </a>
-          <a href="meet_the_team.html" class="nav-link px-3.5 py-2 text-center group transition">
-            <span class="block text-sm font-black text-white group-hover:text-[#D4AF37] tracking-wider">怡園主場</span>
-            <span class="block text-[10px] font-mono text-gray-400 uppercase -mt-0.5">STADIUM</span>
-          </a>
-
-          <!-- 老司機秘密專欄按鈕 (保留原有 ID) -->
-          <button id="easter-egg-btn" class="ml-2 px-3.5 py-2 bg-[#800020] text-[#D4AF37] border-2 border-[#D4AF37] text-xs font-black tracking-wider uppercase hover:bg-[#9d1135] transition shadow-md flex items-center space-x-1.5">
-            <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-            <span>老司機機密 18+</span>
-          </button>
-
-          <!-- Supabase 會員登入按鈕容器 -->
-          <div class="auth-btn-container pl-2"></div>
-        </nav>
-
-        <!-- 行動版選單開關按鈕 -->
-        <div class="md:hidden flex items-center space-x-2">
-          <button id="mobile-menu-btn" type="button" class="text-gray-300 hover:text-white p-2 border border-gray-700 bg-[#1A1416] rounded-sm focus:outline-none" aria-expanded="false">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
-          </button>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 行動版下拉導覽清單 -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#1A1416] border-b-2 border-[#D4AF37] px-4 pt-3 pb-6 space-y-2.5">
-      <a href="index.html" class="block px-3 py-2 text-base font-bold text-[#D4AF37] bg-[#800020]/20 border-l-4 border-[#D4AF37]">首頁 (TOP)</a>
-      <a href="roster.html" class="block px-3 py-2 text-base font-bold text-gray-200 hover:text-[#D4AF37] hover:bg-[#800020]/20">選手名鑑 (ROSTER)</a>
-      <a href="legends.html" class="block px-3 py-2 text-base font-bold text-gray-200 hover:text-[#D4AF37] hover:bg-[#800020]/20">賽程・傳奇 (GAME & LORE)</a>
-      <a href="merch.html" class="block px-3 py-2 text-base font-bold text-gray-200 hover:text-[#D4AF37] hover:bg-[#800020]/20">官方商城 (BAYSTORE)</a>
-      <a href="meet_the_team.html" class="block px-3 py-2 text-base font-bold text-gray-200 hover:text-[#D4AF37] hover:bg-[#800020]/20">怡園主場與基地 (STADIUM)</a>
-      
-      <button class="easter-egg-trigger w-full text-left px-3 py-2 text-sm font-bold bg-red-950/60 border border-red-600 text-red-300 flex items-center justify-between">
-        <span>老司機深夜機密 (未滿 18 歲止步)</span>
-        <span class="text-xs bg-red-800 text-white px-2 py-0.5 font-mono">18+</span>
-      </button>
-
-      <div class="auth-btn-container pt-2"></div>
-    </div>
-  </header>
-
-  <!-- ==========================================
-       賽事看板模組 (Match Scoreboard Widget)
-       仿 DeNA 橫濱官網賽況專區規格
-       ========================================== -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-1 pt-6 pb-4">
-    <div class="scoreboard-box p-4 sm:p-6 border-2 border-[#D4AF37]">
-      <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
-        
-        <!-- 看板左側：賽事狀態標籤與日期地點 -->
-        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
-          <div class="flex flex-col items-center justify-center bg-[#800020] text-[#D4AF37] border border-[#D4AF37] px-3.5 py-2 font-bebas text-center min-w-[100px]">
-            <span class="text-xs tracking-wider text-yellow-200 uppercase">NEXT GAME</span>
-            <span class="text-2xl font-bold leading-none">10/20</span>
-            <span class="text-[10px] tracking-widest text-gray-300">TUE 14:00</span>
-          </div>
-          <div>
-            <div class="flex items-center justify-center sm:justify-start space-x-2">
-              <span class="npb-badge-gold text-[10px] py-0.5 px-2">怡園例行賽</span>
-              <span class="text-xs text-gray-400 font-mono">GAME #14 // WHSH JOY GARDEN</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-black text-white font-headline mt-1">
-              文華怡園大戰：文華哈棒隊 VS 華盛頓學弟隊
-            </h2>
-            <p class="text-xs text-gray-300 mt-0.5">
-              主場地點：台中市文華高中 怡園專屬棒球場（哈棒宇宙奇異點）
-            </p>
-          </div>
-        </div>
-
-        <!-- 看板中央：對戰雙方與比分板 -->
-        <div class="flex items-center space-x-6 sm:space-x-10 bg-[#111111]/80 px-6 py-3 border border-gray-800">
-          <div class="text-center">
-            <span class="block text-xs font-bold text-[#D4AF37] uppercase font-mono">HOME 主隊</span>
-            <span class="text-2xl font-black text-white font-bebas tracking-wide">HOTBONE</span>
-            <span class="block text-[11px] text-gray-400 font-mono">文華哈棒</span>
-          </div>
-          <div class="text-center">
-            <span class="text-xs font-bold text-red-500 uppercase font-mono">VS</span>
-            <div class="scoreboard-led leading-none my-0.5">0 - 0</div>
-            <span class="text-[10px] bg-yellow-950 text-yellow-300 px-2 py-0.5 font-bold uppercase border border-yellow-700">
-              PREVIEW
-            </span>
-          </div>
-          <div class="text-center">
-            <span class="block text-xs font-bold text-gray-400 uppercase font-mono">VISITOR 客隊</span>
-            <span class="text-2xl font-black text-gray-300 font-bebas tracking-wide">WASH. JR</span>
-            <span class="block text-[11px] text-gray-400 font-mono">華盛頓學弟</span>
-          </div>
-        </div>
-
-        <!-- 看板右側：戰報與預告按鈕 -->
-        <div class="flex flex-row lg:flex-col gap-2.5 w-full sm:w-auto justify-center">
-          <a href="legends.html" class="flex-1 sm:flex-initial px-5 py-2.5 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] text-xs font-black tracking-wider uppercase text-center hover:bg-[#9d1135] transition shadow-md">
-            賽事預告 / PREVIEW
-          </a>
-          <a href="meet_the_team.html" class="flex-1 sm:flex-initial px-5 py-2.5 bg-[#1A1416] text-gray-200 border border-gray-700 text-xs font-black tracking-wider uppercase text-center hover:border-[#D4AF37] hover:text-[#D4AF37] transition">
-            觀看怡園戰報 / REPORT
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       Hero Banner (16:9 全版海報視覺)
-       背景壓上「HOTBONE」巨幅外框字與主口號
-       ========================================== -->
-  <section class="relative overflow-hidden border-b-2 border-[#D4AF37] bg-vintage-stripes py-16 md:py-24">
-    <!-- 巨幅外框文字浮水印 (Giant Stroke Watermark) -->
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden -z-0">
-      <span class="text-stroke-burgundy font-bebas text-[18vw] font-black opacity-25 tracking-tighter leading-none whitespace-nowrap">
-        HOTBONE
-      </span>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-      
-      <!-- 主海報橫幅圖片框 (16:9 Aspect Frame) -->
-      <div class="relative inline-block mb-8 group max-w-4xl mx-auto w-full">
-        <div class="border-2 border-[#D4AF37] bg-[#1A1416] p-2 shadow-2xl relative">
-          <img src="assets/images/logo-banner.png" alt="HotBone Official Banner" class="w-full object-cover shadow-2xl transform group-hover:scale-[1.01] transition-transform duration-500">
-          <div class="absolute top-4 left-4 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] px-3 py-1 text-xs font-bebas tracking-wider uppercase">
-            NPB QUALITY // 2026 EDITION
-          </div>
-        </div>
-      </div>
-
-      <!-- 主口號與文案 (DeNA 門戶磅礡氣勢) -->
-      <div class="space-y-4 max-w-4xl mx-auto">
-        <div class="inline-block px-4 py-1.5 bg-[#800020] border-2 border-[#D4AF37] text-[#D4AF37] font-bebas text-sm sm:text-base tracking-widest uppercase">
-          文華高中第 14 屆校友 ✕ 狂熱直男荷爾蒙 ✕ 業餘棒球多元宇宙
-        </div>
-
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-white leading-tight font-headline uppercase tracking-tight">
-          揮灑費洛蒙汗汁，<br>
-          <span class="text-[#D4AF37]">生氣勃勃走出校園！</span>
-        </h1>
-
-        <p class="text-base sm:text-xl text-gray-300 font-medium leading-relaxed max-w-3xl mx-auto pt-2">
-          這不僅是一支業餘棒球隊，更是以球會友的幹話集散地、逆風小人物的熱血逆襲，以及比照 NPB 職棒規格經營的純粹熱血門戶！
-        </p>
-      </div>
-
-      <!-- 快速行動入口矩陣 (DeNA 門戶式導航卡) -->
-      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
-        <a href="roster.html" class="p-4 bg-[#1A1416] border-2 border-[#D4AF37] hover:bg-[#800020] transition group text-center">
-          <span class="block text-2xl font-black text-[#D4AF37] font-bebas group-hover:text-white">ROSTER</span>
-          <span class="block text-xs font-bold text-gray-300 mt-1">選手名鑑 ➔</span>
-        </a>
-        <a href="legends.html" class="p-4 bg-[#1A1416] border-2 border-[#D4AF37] hover:bg-[#800020] transition group text-center">
-          <span class="block text-2xl font-black text-[#D4AF37] font-bebas group-hover:text-white">SCHEDULE</span>
-          <span class="block text-xs font-bold text-gray-300 mt-1">賽程與傳奇 ➔</span>
-        </a>
-        <a href="merch.html" class="p-4 bg-[#1A1416] border-2 border-[#D4AF37] hover:bg-[#800020] transition group text-center">
-          <span class="block text-2xl font-black text-[#D4AF37] font-bebas group-hover:text-white">BAYSTORE</span>
-          <span class="block text-xs font-bold text-gray-300 mt-1">官方周邊 ➔</span>
-        </a>
-        <a href="meet_the_team.html" class="p-4 bg-[#1A1416] border-2 border-[#D4AF37] hover:bg-[#800020] transition group text-center">
-          <span class="block text-2xl font-black text-[#D4AF37] font-bebas group-hover:text-white">STADIUM</span>
-          <span class="block text-xs font-bold text-gray-300 mt-1">怡園主場指南 ➔</span>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       幹話跑馬燈 (DeNA Ticker)
-       橫濱風格動態文字滾動條
-       ========================================== -->
-  <div class="marquee-wrapper py-3">
-    <div class="marquee-content flex items-center space-x-12 text-sm sm:text-base font-bold text-gray-200">
-      <span class="flex items-center space-x-2"><span class="text-[#D4AF37] font-bebas text-lg">⚾</span> <span>棒球只是藉口，聚在一起才是目的！</span></span>
-      <span class="flex items-center space-x-2"><span class="text-red-500 font-bebas text-lg">🔥</span> <span>大蟒蛇彥文：『未滿18歲請由大蟒蛇陪同觀看』</span></span>
-      <span class="flex items-center space-x-2"><span class="text-[#D4AF37] font-bebas text-lg">🛡️</span> <span>不焚者蔡仲：『人在球在，棒在魂在』</span></span>
-      <span class="flex items-center space-x-2"><span class="text-pink-400 font-bebas text-lg">💋</span> <span>浪子哲學：『給女生空間讓她們競爭一下』</span></span>
-      <span class="flex items-center space-x-2"><span class="text-yellow-400 font-bebas text-lg">💥</span> <span>陳言愈傳奇滿貫砲 — 載入文華史冊的瞬間！</span></span>
-      <span class="flex items-center space-x-2"><span class="text-purple-400 font-bebas text-lg">⚡</span> <span>91Boner 搖滾聯名 — 棒球與荷爾蒙的狂暴交響</span></span>
-    </div>
-    <div class="marquee-content flex items-center space-x-12 text-sm sm:text-base font-bold text-gray-200" aria-hidden="true">
-      <span class="flex items-center space-x-2"><span class="text-[#D4AF37] font-bebas text-lg">⚾</span> <span>棒球只是藉口，聚在一起才是目的！</span></span>
-      <span class="flex items-center space-x-2"><span class="text-red-500 font-bebas text-lg">🔥</span> <span>大蟒蛇彥文：『未滿18歲請由大蟒蛇陪同觀看』</span></span>
-      <span class="flex items-center space-x-2"><span class="text-[#D4AF37] font-bebas text-lg">🛡️</span> <span>不焚者蔡仲：『人在球在，棒在魂在』</span></span>
-      <span class="flex items-center space-x-2"><span class="text-pink-400 font-bebas text-lg">💋</span> <span>浪子哲學：『給女生空間讓她們競爭一下』</span></span>
-      <span class="flex items-center space-x-2"><span class="text-yellow-400 font-bebas text-lg">💥</span> <span>陳言愈傳奇滿貫砲 — 載入文華史冊的瞬間！</span></span>
-      <span class="flex items-center space-x-2"><span class="text-purple-400 font-bebas text-lg">⚡</span> <span>91Boner 搖滾聯名 — 棒球與荷爾蒙的狂暴交響</span></span>
-    </div>
+  <!-- 全站共用 Header -->
+  <div id="site-header"
+       data-utility-badge="NPB OFFICIAL PORTAL"
+       data-utility-label="賽季快報："
+       data-utility-text="2026 熊甲 OB 賽備戰中 ✕ 怡園主場友誼賽持續約戰">
   </div>
 
-  <!-- ==========================================
-       最新情報分類門戶 (News & Media Filter Tabs)
-       比照 DeNA 官網新聞中心分類架構
-       ========================================== -->
-  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b-2 border-[#D4AF37] pb-4">
-      <div>
-        <span class="npb-badge-burgundy text-xs">NEWS & TOPICS</span>
-        <h2 class="text-3xl sm:text-4xl font-black text-white font-headline mt-1.5 uppercase">
-          最新情報門戶
-        </h2>
-        <p class="text-sm text-gray-400 mt-1">
-          文華哈棒隊官方最新賽事快訊、活動公告與媒體節目發布
-        </p>
+  <main id="main-content" class="flex-grow">
+
+    <!-- 賽事看板模組 (Match Scoreboard Widget) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4" aria-label="最新賽事看板">
+      <div class="scoreboard-box p-4 sm:p-6 border-2 border-[#D4AF37]">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+
+          <!-- 左側：賽事狀態與地點 -->
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+            <div class="flex flex-col items-center justify-center bg-[#800020] text-[#D4AF37] border border-[#D4AF37] px-3.5 py-2 font-bebas text-center min-w-[100px]">
+              <span class="text-xs tracking-wider text-yellow-200 uppercase">SEASON 2026</span>
+              <span class="text-2xl font-bold leading-none">GAME #14</span>
+              <span class="text-[10px] tracking-widest text-gray-300">JOY GARDEN</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-center sm:justify-start space-x-2">
+                <span class="npb-badge-gold text-[10px] py-0.5 px-2">怡園經典對戰</span>
+                <span class="text-xs text-gray-400 font-mono">WHSH JOY GARDEN // HOME</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-black text-white font-headline mt-1">
+                文華怡園大戰：文華哈棒隊 VS 華盛頓學弟隊
+              </h2>
+              <p class="text-xs text-gray-300 mt-0.5">
+                主場地點：台中市文華高中 怡園專屬棒球場（哈棒宇宙奇異點）
+              </p>
+            </div>
+          </div>
+
+          <!-- 中央：對戰雙方與比分板 -->
+          <div class="flex items-center space-x-6 sm:space-x-10 bg-[#111111]/90 px-6 py-3 border border-gray-800">
+            <div class="text-center">
+              <span class="block text-xs font-bold text-[#D4AF37] uppercase font-mono">HOME 主隊</span>
+              <span class="text-2xl font-black text-white font-bebas tracking-wide">HOTBONE</span>
+              <span class="block text-[11px] text-gray-400 font-mono">文華哈棒</span>
+            </div>
+            <div class="text-center">
+              <span class="text-xs font-bold text-red-500 uppercase font-mono">VS</span>
+              <div class="scoreboard-led leading-none my-0.5">WIN</div>
+              <span class="text-[10px] bg-yellow-950 text-yellow-300 px-2 py-0.5 font-bold uppercase border border-yellow-700">
+                HIGHLIGHT
+              </span>
+            </div>
+            <div class="text-center">
+              <span class="block text-xs font-bold text-gray-400 uppercase font-mono">VISITOR 客隊</span>
+              <span class="text-2xl font-black text-gray-300 font-bebas tracking-wide">WASH. JR</span>
+              <span class="block text-[11px] text-gray-400 font-mono">華盛頓學弟</span>
+            </div>
+          </div>
+
+          <!-- 右側：戰報與約戰按鈕 -->
+          <div class="flex flex-row lg:flex-col gap-2.5 w-full sm:w-auto justify-center">
+            <a href="legends.html" class="flex-1 sm:flex-initial px-5 py-2.5 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] text-xs font-black tracking-wider uppercase text-center hover:bg-[#9d1135] transition">
+              經典戰役回顧 / LORE
+            </a>
+            <a href="meet_the_team.html?category=friendly#contact" class="flex-1 sm:flex-initial px-5 py-2.5 bg-[#1A1416] text-gray-200 border border-gray-700 text-xs font-black tracking-wider uppercase text-center hover:border-[#D4AF37] hover:text-[#D4AF37] transition">
+              預約友誼賽 / MATCHUP
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Banner (16:9 全版海報視覺) -->
+    <section class="relative overflow-hidden border-b-2 border-[#D4AF37] bg-vintage-stripes py-16 md:py-24">
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0" aria-hidden="true">
+        <span class="text-stroke-burgundy font-bebas text-[18vw] font-black opacity-25 tracking-tighter leading-none whitespace-nowrap">
+          HOTBONE
+        </span>
       </div>
 
-      <!-- 分類標籤切換按鈕 (ALL / GAME / EVENT / PODCAST) -->
-      <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
-        <button class="news-tab-btn px-4 py-1.5 text-xs font-black tracking-wider uppercase border border-[#D4AF37] bg-[#800020] text-[#D4AF37] transition" data-filter="all">
-          ALL 全部
-        </button>
-        <button class="news-tab-btn px-4 py-1.5 text-xs font-black tracking-wider uppercase border border-gray-800 bg-[#140e10] text-gray-400 hover:text-white transition" data-filter="game">
-          GAME 賽事
-        </button>
-        <button class="news-tab-btn px-4 py-1.5 text-xs font-black tracking-wider uppercase border border-gray-800 bg-[#140e10] text-gray-400 hover:text-white transition" data-filter="event">
-          EVENT 活動
-        </button>
-        <button class="news-tab-btn px-4 py-1.5 text-xs font-black tracking-wider uppercase border border-gray-800 bg-[#140e10] text-gray-400 hover:text-white transition" data-filter="podcast">
-          PODCAST 節目
-        </button>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="relative inline-block mb-8 group max-w-4xl mx-auto w-full">
+          <div class="border-2 border-[#D4AF37] bg-[#1A1416] p-2 shadow-[6px_6px_0px_0px_#800020] relative">
+            <img src="assets/images/logo-banner.png" alt="HotBone 文華哈棒隊官方橫幅" class="w-full object-cover transform group-hover:scale-[1.01] transition-transform duration-500">
+            <div class="absolute top-4 left-4 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] px-3 py-1 text-xs font-bebas tracking-wider uppercase">
+              NPB QUALITY // 2026 EDITION
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4 max-w-4xl mx-auto">
+          <div class="inline-block px-4 py-1.5 bg-[#800020] border-2 border-[#D4AF37] text-[#D4AF37] font-bebas text-sm sm:text-base tracking-widest uppercase">
+            文華高中第 14 屆校友 ✕ 狂熱直男荷爾蒙 ✕ 業餘棒球多元宇宙
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-white leading-tight font-headline uppercase tracking-tight">
+            揮灑費洛蒙汗汁，<br>
+            <span class="text-[#D4AF37]">生氣勃勃走出校園！</span>
+          </h1>
+
+          <p class="text-base sm:text-xl text-gray-300 font-medium leading-relaxed max-w-3xl mx-auto pt-2">
+            這不僅是一支業餘棒球隊，更是以球會友的幹話集散地、逆風小人物的熱血逆襲，以及比照 NPB 職棒規格經營的純粹熱血門戶！
+          </p>
+        </div>
+
+        <!-- 快速行動入口矩陣 -->
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          <a href="roster.html" class="p-4 bg-[#1A1416] border-2 border-[#D4AF37] shadow-[4px_4px_0px_0px_#800020] hover:bg-[#800020] transition group text-center">
+            <span class="block text-2xl font-black text-[#D4AF37] font-bebas group-hover:text-white">ROSTER</span>
+            <span class="block text-xs font-bold text-gray-300 mt-1">選手名鑑 ➔</span>
+          </a>
+          <a href="legends.html" class="p-4 bg-[#1A1416] border-2 border-[#D4AF37] shadow-[4px_4px_0px_0px_#800020] hover:bg-[#800020] transition group text-center">
+            <span class="block text-2xl font-black text-[#D4AF37] font-bebas group-hover:text-white">SCHEDULE</span>
+            <span class="block text-xs font-bold text-gray-300 mt-1">賽程與傳奇 ➔</span>
+          </a>
+          <a href="merch.html" class="p-4 bg-[#1A1416] border-2 border-[#D4AF37] shadow-[4px_4px_0px_0px_#800020] hover:bg-[#800020] transition group text-center">
+            <span class="block text-2xl font-black text-[#D4AF37] font-bebas group-hover:text-white">BAYSTORE</span>
+            <span class="block text-xs font-bold text-gray-300 mt-1">官方周邊 ➔</span>
+          </a>
+          <a href="meet_the_team.html" class="p-4 bg-[#1A1416] border-2 border-[#D4AF37] shadow-[4px_4px_0px_0px_#800020] hover:bg-[#800020] transition group text-center">
+            <span class="block text-2xl font-black text-[#D4AF37] font-bebas group-hover:text-white">STADIUM</span>
+            <span class="block text-xs font-bold text-gray-300 mt-1">怡園主場指南 ➔</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 幹話跑馬燈 (DeNA Ticker) -->
+    <div class="marquee-wrapper py-3" aria-label="哈棒隊經典幹話跑馬燈">
+      <div class="marquee-content flex items-center space-x-12 text-sm sm:text-base font-bold text-gray-200">
+        <span class="flex items-center space-x-2"><span class="text-[#D4AF37] font-mono text-xs border border-[#D4AF37] px-1">BASEBALL</span> <span>棒球只是藉口，聚在一起才是目的！</span></span>
+        <span class="flex items-center space-x-2"><span class="text-red-400 font-mono text-xs border border-red-500 px-1">18+</span> <span>大蟒蛇彥文：『未滿 18 歲請由大蟒蛇陪同觀看』</span></span>
+        <span class="flex items-center space-x-2"><span class="text-[#D4AF37] font-mono text-xs border border-[#D4AF37] px-1">UNBURNT</span> <span>不焚者蔡仲：『人在球在，棒在魂在』</span></span>
+        <span class="flex items-center space-x-2"><span class="text-pink-400 font-mono text-xs border border-pink-400 px-1">ZIZEN</span> <span>浪子哲學：『給女生空間讓她們競爭一下』</span></span>
+        <span class="flex items-center space-x-2"><span class="text-yellow-400 font-mono text-xs border border-yellow-400 px-1">#99</span> <span>陳言愈傳奇滿貫砲 — 載入文華史冊的瞬間！</span></span>
+        <span class="flex items-center space-x-2"><span class="text-purple-400 font-mono text-xs border border-purple-400 px-1">91BONER</span> <span>91Boner 搖滾聯名 — 棒球與荷爾蒙的狂暴交響</span></span>
+      </div>
+      <div class="marquee-content flex items-center space-x-12 text-sm sm:text-base font-bold text-gray-200" aria-hidden="true">
+        <span class="flex items-center space-x-2"><span class="text-[#D4AF37] font-mono text-xs border border-[#D4AF37] px-1">BASEBALL</span> <span>棒球只是藉口，聚在一起才是目的！</span></span>
+        <span class="flex items-center space-x-2"><span class="text-red-400 font-mono text-xs border border-red-500 px-1">18+</span> <span>大蟒蛇彥文：『未滿 18 歲請由大蟒蛇陪同觀看』</span></span>
+        <span class="flex items-center space-x-2"><span class="text-[#D4AF37] font-mono text-xs border border-[#D4AF37] px-1">UNBURNT</span> <span>不焚者蔡仲：『人在球在，棒在魂在』</span></span>
+        <span class="flex items-center space-x-2"><span class="text-pink-400 font-mono text-xs border border-pink-400 px-1">ZIZEN</span> <span>浪子哲學：『給女生空間讓她們競爭一下』</span></span>
+        <span class="flex items-center space-x-2"><span class="text-yellow-400 font-mono text-xs border border-yellow-400 px-1">#99</span> <span>陳言愈傳奇滿貫砲 — 載入文華史冊的瞬間！</span></span>
+        <span class="flex items-center space-x-2"><span class="text-purple-400 font-mono text-xs border border-purple-400 px-1">91BONER</span> <span>91Boner 搖滾聯名 — 棒球與荷爾蒙的狂暴交響</span></span>
       </div>
     </div>
 
-    <!-- 情報卡牌網格 -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="news-grid">
-      
-      <!-- News 1: GAME -->
-      <article class="news-item-card npb-card p-5 flex flex-col justify-between" data-category="game">
+    <!-- 最新情報分類門戶 (全部為真實可點擊連結 + 智慧 Bento 篩選重排) -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b-2 border-[#D4AF37] pb-4">
         <div>
-          <div class="flex justify-between items-center mb-3">
-            <span class="npb-badge-burgundy text-[11px] py-0.5 px-2">GAME 賽事</span>
-            <time class="text-xs text-gray-400 font-mono">2026.10.18</time>
-          </div>
-          <h3 class="text-lg font-black text-white hover:text-[#D4AF37] transition line-clamp-2">
-            10/20 迎戰華盛頓學弟隊！怡園主場先發陣容與費洛蒙戰術公開
-          </h3>
-          <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
-            隊長 Angus 宣布全隊進入生氣勃勃備戰狀態。蔡仲坐鎮二壘防線，重砲陳言愈擔任先發第四棒，全力捍衛文華怡園榮譽！
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
-          <span class="text-[#D4AF37] font-bold">賽況分析 ➔</span>
-          <span class="text-gray-500 font-mono">HOTBONE PRESS</span>
-        </div>
-      </article>
-
-      <!-- News 2: EVENT -->
-      <article class="news-item-card npb-card p-5 flex flex-col justify-between" data-category="event">
-        <div>
-          <div class="flex justify-between items-center mb-3">
-            <span class="npb-badge-gold text-[11px] py-0.5 px-2">EVENT 活動</span>
-            <time class="text-xs text-gray-400 font-mono">2026.10.15</time>
-          </div>
-          <h3 class="text-lg font-black text-white hover:text-[#D4AF37] transition line-clamp-2">
-            2026 熊甲 OB 錦標賽盛大開幕！文華 14 屆元老重聚經典一戰
-          </h3>
-          <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
-            睽違數年再度登上榮譽舞台，文華哈棒隊全體成員以「走出校園」的狂暴姿態參戰，重燃十年前夏可盃熱血回憶！
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
-          <span class="text-[#D4AF37] font-bold">查看歷史年表 ➔</span>
-          <span class="text-gray-500 font-mono">OFFICIAL EVENT</span>
-        </div>
-      </article>
-
-      <!-- News 3: PODCAST -->
-      <article class="news-item-card npb-card p-5 flex flex-col justify-between" data-category="podcast">
-        <div>
-          <div class="flex justify-between items-center mb-3">
-            <span class="px-2 py-0.5 bg-purple-900 text-purple-200 border border-purple-400 text-[11px] font-bold font-mono">PODCAST 節目</span>
-            <time class="text-xs text-gray-400 font-mono">2026.10.12</time>
-          </div>
-          <h3 class="text-lg font-black text-white hover:text-[#D4AF37] transition line-clamp-2">
-            官方廣播 EP.14《揮灑費洛蒙汗汁！走過十年的哈棒傳奇》Firstory 正式上架
-          </h3>
-          <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
-            主持群 Angus、蔡仲、大蟒蛇彥文深度對談。無濾鏡直男心聲、球場內鬥真實內幕一次揭曉！
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
-          <span class="text-purple-300 font-bold">立即線上收聽 ➔</span>
-          <span class="text-gray-500 font-mono">FIRSTORY ON AIR</span>
-        </div>
-      </article>
-
-      <!-- News 4: EVENT -->
-      <article class="news-item-card npb-card p-5 flex flex-col justify-between" data-category="event">
-        <div>
-          <div class="flex justify-between items-center mb-3">
-            <span class="npb-badge-gold text-[11px] py-0.5 px-2">EVENT 活動</span>
-            <time class="text-xs text-gray-400 font-mono">2026.10.08</time>
-          </div>
-          <h3 class="text-lg font-black text-white hover:text-[#D4AF37] transition line-clamp-2">
-            91Boner 搖滾樂團秋季巡迴定案！與哈棒隊展開跨界龐克聯名
-          </h3>
-          <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
-            球場與音牆的極限融合！哈棒隊專屬跨界搖滾樂團 91Boner 將在大型音樂祭帶來狂暴現場演出。
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
-          <span class="text-[#D4AF37] font-bold">探索 91Boner ➔</span>
-          <span class="text-gray-500 font-mono">ROCK COLLAB</span>
-        </div>
-      </article>
-
-      <!-- News 5: STORE -->
-      <article class="news-item-card npb-card p-5 flex flex-col justify-between" data-category="event">
-        <div>
-          <div class="flex justify-between items-center mb-3">
-            <span class="npb-badge-burgundy text-[11px] py-0.5 px-2">BAYSTORE 商城</span>
-            <time class="text-xs text-gray-400 font-mono">2026.10.01</time>
-          </div>
-          <h3 class="text-lg font-black text-white hover:text-[#D4AF37] transition line-clamp-2">
-            HOTBONE BAYSTORE 秋季酒紅練習衫與老帽開放會員預約
-          </h3>
-          <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
-            經典勃根地酒紅重磅登場！吸濕排汗選手級面料搭配立體電繡隊徽，限量搶先登記中。
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
-          <span class="text-[#D4AF37] font-bold">前往官方商城 ➔</span>
-          <span class="text-gray-500 font-mono">GOODS RELEASE</span>
-        </div>
-      </article>
-
-      <!-- News 6: PODCAST -->
-      <article class="news-item-card npb-card p-5 flex flex-col justify-between" data-category="podcast">
-        <div>
-          <div class="flex justify-between items-center mb-3">
-            <span class="px-2 py-0.5 bg-purple-900 text-purple-200 border border-purple-400 text-[11px] font-bold font-mono">PODCAST 節目</span>
-            <time class="text-xs text-gray-400 font-mono">2026.09.25</time>
-          </div>
-          <h3 class="text-lg font-black text-white hover:text-[#D4AF37] transition line-clamp-2">
-            EP.13 大蟒蛇的午夜生心理諮商：直男如何走出校園
-          </h3>
-          <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
-            18+ 老司機認證特輯！大蟒蛇彥文親自拆解直男在出社會後的防守哲學與心態保養。
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
-          <span class="text-purple-300 font-bold">收聽深夜專欄 ➔</span>
-          <span class="text-gray-500 font-mono">SECRET EPISODE</span>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       HOTBONE STORE (官方周邊特區)
-       模仿 DeNA BAYSTORE 展示酒紅練習衫、潮帽與木質杯墊
-       ========================================== -->
-  <section class="py-16 bg-[#161012] border-t-2 border-b-2 border-[#D4AF37]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 border-b border-gray-800 pb-4">
-        <div>
-          <span class="npb-badge-gold text-xs">OFFICIAL GOODS</span>
+          <span class="npb-badge-burgundy text-xs">NEWS &amp; TOPICS</span>
           <h2 class="text-3xl sm:text-4xl font-black text-white font-headline mt-1.5 uppercase">
-            HOTBONE STORE // 官方周邊特區
+            最新情報門戶
           </h2>
           <p class="text-sm text-gray-400 mt-1">
-            比照 DeNA BAYSTORE 職棒精品規格，由文華資深設計師打造之專屬裝備
+            文華哈棒隊官方最新賽事快訊、活動公告、官方商城與廣播節目發布
           </p>
         </div>
-        <a href="merch.html" class="mt-4 sm:mt-0 px-6 py-2.5 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] text-xs font-black tracking-wider uppercase text-center hover:bg-[#9d1135] transition">
-          進入完整 BAYSTORE 商城 ➔
+
+        <div class="flex flex-wrap gap-2 mt-4 md:mt-0" role="group" aria-label="情報分類篩選">
+          <button type="button" aria-pressed="true" class="news-tab-btn px-4 py-2 text-xs font-black tracking-wider uppercase border-2 border-[#D4AF37] bg-[#800020] text-[#D4AF37] shadow-[2px_2px_0px_0px_#D4AF37] transition" data-filter="all">
+            ALL // 全部
+          </button>
+          <button type="button" aria-pressed="false" class="news-tab-btn px-4 py-2 text-xs font-black tracking-wider uppercase border-2 border-gray-700 bg-[#140e10] text-gray-400 hover:text-white hover:border-gray-500 transition" data-filter="game">
+            GAME // 賽事
+          </button>
+          <button type="button" aria-pressed="false" class="news-tab-btn px-4 py-2 text-xs font-black tracking-wider uppercase border-2 border-gray-700 bg-[#140e10] text-gray-400 hover:text-white hover:border-gray-500 transition" data-filter="event">
+            EVENT // 活動
+          </button>
+          <button type="button" aria-pressed="false" class="news-tab-btn px-4 py-2 text-xs font-black tracking-wider uppercase border-2 border-gray-700 bg-[#140e10] text-gray-400 hover:text-white hover:border-gray-500 transition" data-filter="store">
+            STORE // 商城
+          </button>
+          <button type="button" aria-pressed="false" class="news-tab-btn px-4 py-2 text-xs font-black tracking-wider uppercase border-2 border-gray-700 bg-[#140e10] text-gray-400 hover:text-white hover:border-gray-500 transition" data-filter="podcast">
+            PODCAST // 廣播
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6" id="news-grid">
+
+        <!-- News 1: GAME -->
+        <a href="roster.html" class="news-item-card npb-card p-6 flex flex-col justify-between col-span-12 lg:col-span-7 border-2 border-[#D4AF37] group" data-category="game">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="npb-badge-burgundy text-[11px] py-0.5 px-2">GAME 賽事</span>
+              <time class="text-xs text-gray-400 font-mono">2026.10.18</time>
+            </div>
+            <h3 class="text-lg font-black text-white group-hover:text-[#D4AF37] transition line-clamp-2">
+              怡園主場大戰先發陣容與費洛蒙戰術公開！全隊進入生氣勃勃備戰狀態
+            </h3>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
+              隊長 Angus 宣布全隊進入備戰狀態。蔡仲坐鎮二壘防線，重砲陳言愈擔任先發第四棒，全力捍衛文華怡園榮譽！
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
+            <span class="text-[#D4AF37] font-bold group-hover:translate-x-1 transition-transform">查看先發選手名鑑 ➔</span>
+            <span class="text-gray-500 font-mono">HOTBONE PRESS</span>
+          </div>
         </a>
-      </div>
 
-      <!-- 3 大主打商品 (指定價格與商品) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <!-- 商品 1: 酒紅練習衫 (NT$600) -->
-        <div class="npb-card p-6 flex flex-col justify-between group">
+        <!-- News 2: EVENT -->
+        <a href="legends.html" class="news-item-card npb-card p-6 flex flex-col justify-between col-span-12 lg:col-span-5 group" data-category="event">
           <div>
-            <div class="flex justify-between items-center mb-4">
-              <span class="npb-badge-burgundy text-[10px]">SIGNATURE 招牌</span>
-              <span class="text-xs text-[#f3cf65] font-mono font-bold">HOTBONE VARSITY</span>
+            <div class="flex justify-between items-center mb-3">
+              <span class="npb-badge-gold text-[11px] py-0.5 px-2">EVENT 活動</span>
+              <time class="text-xs text-gray-400 font-mono">2026.10.15</time>
             </div>
-
-            <div class="w-full h-52 bg-[#111111] border-2 border-gray-800 flex items-center justify-center mb-5 relative group-hover:border-[#D4AF37] transition">
-              <span class="text-6xl group-hover:scale-110 transition-transform">👕</span>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/80 text-[10px] text-gray-300 font-mono">
-                COLOR: BURGUNDY #800020
-              </div>
-            </div>
-
-            <h3 class="text-xl font-black text-white group-hover:text-[#D4AF37] transition">
-              【經典款】哈棒隊專屬酒紅練習衫
+            <h3 class="text-lg font-black text-white group-hover:text-[#D4AF37] transition line-clamp-2">
+              2026 熊甲 OB 錦標賽盛大登場！文華 14 屆元老重聚經典一戰
             </h3>
-            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
-              胸前燙印 HotBone 美式復古戰鬥字樣，高透氣排汗布料，讓你在球場上揮灑費洛蒙汗汁生氣勃勃！
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
+              睽違多年再度登上榮譽舞台，文華哈棒隊全體成員以「走出校園」的狂暴姿態參戰，重燃 2014 夏可盃熱血回憶！
             </p>
           </div>
-
-          <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between">
-            <div>
-              <span class="text-xs text-gray-500 font-mono">PRICE</span>
-              <div class="text-2xl font-black text-[#D4AF37] font-bebas">NT$ 600</div>
-            </div>
-            <a href="merch.html" class="px-5 py-2 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] text-xs font-black tracking-wider uppercase hover:bg-[#9d1135] transition">
-              搶先認購 ➔
-            </a>
+          <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
+            <span class="text-[#D4AF37] font-bold group-hover:translate-x-1 transition-transform">查看歷史年表 ➔</span>
+            <span class="text-gray-500 font-mono">OFFICIAL EVENT</span>
           </div>
-        </div>
+        </a>
 
-        <!-- 商品 2: 潮帽 (NT$850) -->
-        <div class="npb-card p-6 flex flex-col justify-between group">
+        <!-- News 3: PODCAST -->
+        <a href="legends.html#podcast" class="news-item-card npb-card p-6 flex flex-col justify-between col-span-12 md:col-span-6 lg:col-span-4 group" data-category="podcast">
           <div>
-            <div class="flex justify-between items-center mb-4">
-              <span class="npb-badge-gold text-[10px]">PREMIUM 潮品</span>
-              <span class="text-xs text-[#f3cf65] font-mono font-bold">CLASSIC DAD CAP</span>
+            <div class="flex justify-between items-center mb-3">
+              <span class="px-2 py-0.5 bg-purple-900 text-purple-200 border border-purple-400 text-[11px] font-bold font-mono">PODCAST 節目</span>
+              <time class="text-xs text-gray-400 font-mono">2026.10.12</time>
             </div>
-
-            <div class="w-full h-52 bg-[#111111] border-2 border-gray-800 flex items-center justify-center mb-5 relative group-hover:border-[#D4AF37] transition">
-              <span class="text-6xl group-hover:scale-110 transition-transform">🧢</span>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/80 text-[10px] text-gray-300 font-mono">
-                3D EMBROIDERY LOGO
-              </div>
-            </div>
-
-            <h3 class="text-xl font-black text-white group-hover:text-[#D4AF37] transition">
-              【隊徽立體刺繡】HotBone 經典潮帽
+            <h3 class="text-lg font-black text-white group-hover:text-[#D4AF37] transition line-clamp-2">
+              官方廣播《文華哈棒隊》Firstory 頻道全系列單集線上熱播中
             </h3>
-            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
-              精緻電繡哈棒隊手套隊徽，厚磅挺版棉質，俐落硬頂剪裁，戴上瞬間提升 80% 費洛蒙專屬氣場。
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
+              主持群 Angus、蔡仲、大蟒蛇彥文深度對談。無濾鏡直男心聲、球場內鬥真實內幕一次揭曉！
             </p>
           </div>
-
-          <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between">
-            <div>
-              <span class="text-xs text-gray-500 font-mono">PRICE</span>
-              <div class="text-2xl font-black text-[#D4AF37] font-bebas">NT$ 850</div>
-            </div>
-            <a href="merch.html" class="px-5 py-2 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] text-xs font-black tracking-wider uppercase hover:bg-[#9d1135] transition">
-              搶先認購 ➔
-            </a>
+          <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
+            <span class="text-purple-300 font-bold group-hover:translate-x-1 transition-transform">立即線上收聽 ➔</span>
+            <span class="text-gray-500 font-mono">FIRSTORY ON AIR</span>
           </div>
-        </div>
+        </a>
 
-        <!-- 商品 3: 木質杯墊 (NT$280) -->
-        <div class="npb-card p-6 flex flex-col justify-between group">
+        <!-- News 4: EVENT -->
+        <a href="legends.html#91boner" class="news-item-card npb-card p-6 flex flex-col justify-between col-span-12 md:col-span-6 lg:col-span-4 group" data-category="event">
           <div>
-            <div class="flex justify-between items-center mb-4">
-              <span class="npb-badge-burgundy text-[10px]">COLLECTIBLE 典藏</span>
-              <span class="text-xs text-[#f3cf65] font-mono font-bold">WOODEN COASTER</span>
+            <div class="flex justify-between items-center mb-3">
+              <span class="npb-badge-gold text-[11px] py-0.5 px-2">EVENT 活動</span>
+              <time class="text-xs text-gray-400 font-mono">2026.10.08</time>
             </div>
-
-            <div class="w-full h-52 bg-[#111111] border-2 border-gray-800 flex items-center justify-center mb-5 relative group-hover:border-[#D4AF37] transition">
-              <span class="text-6xl group-hover:scale-110 transition-transform">🪵</span>
-              <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/80 text-[10px] text-gray-300 font-mono">
-                LASER ENGRAVED SOLID WOOD
-              </div>
-            </div>
-
-            <h3 class="text-xl font-black text-white group-hover:text-[#D4AF37] transition">
-              【雷射雕刻】哈棒隊專屬實木防潮杯墊
+            <h3 class="text-lg font-black text-white group-hover:text-[#D4AF37] transition line-clamp-2">
+              91Boner 搖滾樂團秋季巡迴定案！與哈棒隊展開跨界龐克聯名
             </h3>
-            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
-              精選實木雷雕文華 14 屆哈棒隊精神圖騰，經久耐用防潮，擺在辦公桌隨時提醒自己保持生氣勃勃！
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
+              球場與音牆的極限融合！哈棒隊專屬跨界搖滾樂團 91Boner 將在大型音樂祭帶來狂暴現場演出。
             </p>
           </div>
-
-          <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between">
-            <div>
-              <span class="text-xs text-gray-500 font-mono">PRICE</span>
-              <div class="text-2xl font-black text-[#D4AF37] font-bebas">NT$ 280</div>
-            </div>
-            <a href="merch.html" class="px-5 py-2 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] text-xs font-black tracking-wider uppercase hover:bg-[#9d1135] transition">
-              搶先認購 ➔
-            </a>
+          <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
+            <span class="text-[#D4AF37] font-bold group-hover:translate-x-1 transition-transform">探索 91Boner ➔</span>
+            <span class="text-gray-500 font-mono">ROCK COLLAB</span>
           </div>
-        </div>
+        </a>
 
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       品牌宣言與吉祥物 (Brand Manifesto)
-       ========================================== -->
-  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      
-      <!-- 吉祥物展示框 -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="npb-card p-6 border-2 border-[#D4AF37] w-full max-w-sm text-center relative overflow-hidden bg-[#1A1416]">
-          <div class="w-full h-72 bg-[#111111] border border-gray-800 flex items-center justify-center p-4 mb-4">
-            <img src="assets/images/logo-mascot.png" alt="HotBone Mascot" class="max-h-full object-contain">
-          </div>
-          <span class="npb-badge-gold text-xs">OFFICIAL MASCOT</span>
-          <h3 class="text-xl font-black text-white font-headline mt-2">哈棒隊吉祥物：生氣勃勃！</h3>
-          <p class="text-xs text-gray-400 mt-1">象徵十年間無論風雨逆境，永遠保持昂揚的直男鬥志</p>
-        </div>
-      </div>
-
-      <!-- 宣言文字內容 -->
-      <div class="lg:col-span-7 space-y-6">
-        <span class="npb-badge-burgundy text-xs">HOTBONE PHILOSOPHY</span>
-
-        <h2 class="text-3xl sm:text-5xl font-black text-white font-headline leading-tight">
-          我們不打正經職棒，<br>
-          <span class="text-[#D4AF37]">但我們的棒子比誰都還要生氣勃勃！</span>
-        </h2>
-
-        <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
-          文華哈棒隊 (HotBone) 起源於文華高中第 14 屆的兄弟情誼。我們在紅土球場上揮灑汗水，也在社群幹話裡爭寵奪冠。對我們而言，棒球從來就不只是輸贏，而是讓一群長大後的小人物聚在一起、宣洩荷爾蒙與生命熱情的唯一理由。
-        </p>
-
-        <!-- 三大核心基石 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          <div class="p-4 bg-[#1A1416] border-2 border-gray-800 hover:border-[#D4AF37] transition">
-            <span class="block text-xl font-bebas text-[#D4AF37]">01 // TRASH TALK</span>
-            <h4 class="font-bold text-white text-base mt-1">幹話集散地</h4>
-            <p class="text-xs text-gray-400 mt-1">將日常爭寵內鬥轉化為數位典藏與熱血傳奇。</p>
-          </div>
-          <div class="p-4 bg-[#1A1416] border-2 border-gray-800 hover:border-[#D4AF37] transition">
-            <span class="block text-xl font-bebas text-[#D4AF37]">02 // HEADWIND</span>
-            <h4 class="font-bold text-white text-base mt-1">逆風熱血敘事</h4>
-            <p class="text-xs text-gray-400 mt-1">不管比分落後多少，自信與費洛蒙永不熄滅。</p>
-          </div>
-          <div class="p-4 bg-[#1A1416] border-2 border-gray-800 hover:border-[#D4AF37] transition">
-            <span class="block text-xl font-bebas text-[#D4AF37]">03 // MULTIVERSE</span>
-            <h4 class="font-bold text-white text-base mt-1">非正經多元宇宙</h4>
-            <p class="text-xs text-gray-400 mt-1">跨界 91Boner 樂團、怡園主場與老司機專欄。</p>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       NPB 規格通用頁尾 (Multi-column Footer)
-       比照橫濱 DeNA 官網層級與版權
-       ========================================== -->
-  <footer class="mt-auto bg-[#0E0A0C] border-t-2 border-[#D4AF37] text-gray-400 text-sm">
-    
-    <!-- 頁尾頂部口號條 -->
-    <div class="bg-[#1A1416] border-b border-gray-800 py-4 px-4 text-center">
-      <span class="text-xs sm:text-sm font-black text-[#D4AF37] tracking-widest uppercase font-bebas">
-        HOTBONE BASEBALL CLUB // 揮灑費洛蒙汗汁，生氣勃勃走出校園！
-      </span>
-    </div>
-
-    <!-- 4 大欄位導覽區塊 -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
-      
-      <!-- Col 1: 品牌識別與官方 SNS -->
-      <div class="space-y-4">
-        <div class="flex items-center space-x-3">
-          <img src="assets/images/logo-emblem.png" alt="HotBone Logo" class="w-10 h-10 object-contain">
+        <!-- News 5: STORE (修正分類為 store) -->
+        <a href="merch.html" class="news-item-card npb-card p-6 flex flex-col justify-between col-span-12 md:col-span-6 lg:col-span-4 group" data-category="store">
           <div>
-            <span class="text-xl font-black text-[#D4AF37] font-bebas tracking-wider block">HOTBONE</span>
-            <span class="text-[10px] text-gray-400 font-bold block -mt-1">文華哈棒隊 官方網站</span>
+            <div class="flex justify-between items-center mb-3">
+              <span class="npb-badge-burgundy text-[11px] py-0.5 px-2">BAYSTORE 商城</span>
+              <time class="text-xs text-gray-400 font-mono">2026.10.01</time>
+            </div>
+            <h3 class="text-lg font-black text-white group-hover:text-[#D4AF37] transition line-clamp-2">
+              HOTBONE BAYSTORE 酒紅練習衫與老帽開放會員優先預約
+            </h3>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
+              經典勃根地酒紅重磅登場！吸濕排汗選手級面料搭配立體電繡隊徽，限量搶先登記中。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
+            <span class="text-[#D4AF37] font-bold group-hover:translate-x-1 transition-transform">前往官方商城 ➔</span>
+            <span class="text-gray-500 font-mono">GOODS RELEASE</span>
+          </div>
+        </a>
+
+        <!-- News 6: PODCAST / SECRET -->
+        <a href="merch.html#secret" class="news-item-card npb-card p-6 flex flex-col justify-between col-span-12 group" data-category="podcast">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="px-2 py-0.5 bg-purple-900 text-purple-200 border border-purple-400 text-[11px] font-bold font-mono">PODCAST 節目</span>
+              <time class="text-xs text-gray-400 font-mono">2026.09.25</time>
+            </div>
+            <h3 class="text-lg font-black text-white group-hover:text-[#D4AF37] transition line-clamp-2">
+              EP.13 大蟒蛇的午夜生心理諮商：直男如何走出校園（18+ 會員限定專欄同步收錄）
+            </h3>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">
+              18+ 老司機認證特輯！大蟒蛇彥文親自拆解直男在出社會後的防守哲學與心態保養。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-xs">
+            <span class="text-purple-300 font-bold group-hover:translate-x-1 transition-transform">前往深夜專欄解鎖 ➔</span>
+            <span class="text-gray-500 font-mono">SECRET EPISODE</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- HOTBONE STORE (官方周邊特區) -->
+    <section class="py-16 bg-[#161012] border-t-2 border-b-2 border-[#D4AF37]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 border-b border-gray-800 pb-4">
+          <div>
+            <span class="npb-badge-gold text-xs">OFFICIAL GOODS</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white font-headline mt-1.5 uppercase">
+              HOTBONE STORE // 官方周邊特區
+            </h2>
+            <p class="text-sm text-gray-400 mt-1">
+              比照 DeNA BAYSTORE 職棒精品規格，由文華資深設計師打造之專屬裝備
+            </p>
+          </div>
+          <a href="merch.html" class="mt-4 sm:mt-0 px-6 py-2.5 bg-[#800020] text-[#D4AF37] border border-[#D4AF37] text-xs font-black tracking-wider uppercase text-center hover:bg-[#9d1135] transition">
+            進入完整 BAYSTORE 商城 ➔
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+
+          <!-- 商品 1: 酒紅練習衫 -->
+          <div class="npb-card p-6 sm:p-8 flex flex-col justify-between group col-span-12 lg:col-span-5 border-2 border-[#D4AF37]">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="npb-badge-burgundy text-[10px]">SIGNATURE 招牌選手服</span>
+                <span class="text-xs text-[#f3cf65] font-mono font-bold">HOTBONE VARSITY</span>
+              </div>
+
+              <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center mb-5 relative group-hover:border-[#D4AF37] transition overflow-hidden">
+                <img src="assets/images/merch-jersey.svg" alt="哈棒隊專屬酒紅練習衫" class="w-44 h-44 object-contain group-hover:scale-105 transition-transform duration-300">
+                <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/85 text-[10px] text-[#D4AF37] font-mono border border-[#D4AF37]/40">
+                  BURGUNDY #800020 // PRO CUT
+                </div>
+              </div>
+
+              <h3 class="text-2xl font-black text-white group-hover:text-[#D4AF37] transition font-headline">
+                【經典款】哈棒隊專屬酒紅選手練習衫
+              </h3>
+              <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                胸前燙印 HotBone 美式復古戰鬥字標，背後高磅數「生氣勃勃」刺繡。吸濕排汗運動面料，球場練球揮灑費洛蒙不黏膩！
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-gray-500 font-mono block">OFFICIAL PRICE</span>
+                <div class="text-3xl font-black text-[#D4AF37] font-bebas">NT$ 600</div>
+              </div>
+              <a href="meet_the_team.html?category=sponsor&item=%E5%93%88%E6%A3%92%E9%9A%8A%E5%B0%88%E5%B1%AC%E9%85%92%E7%B4%85%E9%81%B8%E6%89%8B%E7%B7%B4%E7%BF%92%E8%A1%AB%20(NT%24600)#contact" class="px-6 py-2.5 bg-[#800020] text-[#D4AF37] border-2 border-[#D4AF37] text-xs font-black tracking-wider uppercase hover:bg-[#9d1135] transition">
+                搶先認購 ➔
+              </a>
+            </div>
+          </div>
+
+          <!-- 商品 2: 潮帽 -->
+          <div class="npb-card p-6 sm:p-8 flex flex-col justify-between group col-span-12 md:col-span-6 lg:col-span-4">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="npb-badge-gold text-[10px]">PREMIUM 潮品</span>
+                <span class="text-xs text-[#f3cf65] font-mono font-bold">CLASSIC DAD CAP</span>
+              </div>
+
+              <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center mb-5 relative group-hover:border-[#D4AF37] transition overflow-hidden">
+                <img src="assets/images/merch-cap.svg" alt="HotBone 經典潮帽" class="w-44 h-44 object-contain group-hover:scale-105 transition-transform duration-300">
+                <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/85 text-[10px] text-[#D4AF37] font-mono border border-[#D4AF37]/40">
+                  3D EMBROIDERY LOGO
+                </div>
+              </div>
+
+              <h3 class="text-2xl font-black text-white group-hover:text-[#D4AF37] transition font-headline">
+                【隊徽立體刺繡】HotBone 經典潮帽
+              </h3>
+              <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                精緻電繡哈棒隊手套隊徽，厚磅挺版棉質，俐落硬頂剪裁，遮陽防曬，戴上瞬間提升 80% 專屬費洛蒙氣場。
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-gray-500 font-mono block">OFFICIAL PRICE</span>
+                <div class="text-3xl font-black text-[#D4AF37] font-bebas">NT$ 850</div>
+              </div>
+              <a href="meet_the_team.html?category=sponsor&item=HotBone%20%E7%B6%93%E5%85%B8%E6%BD%AE%E5%B8%BD%20(NT%24850)#contact" class="px-6 py-2.5 bg-[#800020] text-[#D4AF37] border-2 border-[#D4AF37] text-xs font-black tracking-wider uppercase hover:bg-[#9d1135] transition">
+                搶先認購 ➔
+              </a>
+            </div>
+          </div>
+
+          <!-- 商品 3: 木質杯墊 -->
+          <div class="npb-card p-6 sm:p-8 flex flex-col justify-between group col-span-12 md:col-span-6 lg:col-span-3">
+            <div>
+              <div class="flex justify-between items-center mb-4">
+                <span class="npb-badge-burgundy text-[10px]">COLLECTIBLE 典藏</span>
+                <span class="text-xs text-[#f3cf65] font-mono font-bold">WOODEN COASTER</span>
+              </div>
+
+              <div class="w-full h-56 bg-[#111111] border-2 border-gray-800 flex items-center justify-center mb-5 relative group-hover:border-[#D4AF37] transition overflow-hidden">
+                <img src="assets/images/merch-coaster.svg" alt="哈棒隊專屬實木防潮杯墊" class="w-44 h-44 object-contain group-hover:scale-105 transition-transform duration-300">
+                <div class="absolute bottom-2 left-2 px-2 py-0.5 bg-black/85 text-[10px] text-[#D4AF37] font-mono border border-[#D4AF37]/40">
+                  SOLID WOOD LASER
+                </div>
+              </div>
+
+              <h3 class="text-xl font-black text-white group-hover:text-[#D4AF37] transition font-headline">
+                【雷射雕刻】哈棒隊專屬實木防潮杯墊
+              </h3>
+              <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                精選實木雷雕文華 14 屆哈棒隊精神圖騰，經久耐用防潮，擺在辦公桌隨時提醒自己保持生氣勃勃！
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-gray-500 font-mono block">OFFICIAL PRICE</span>
+                <div class="text-2xl font-black text-[#D4AF37] font-bebas">NT$ 280</div>
+              </div>
+              <a href="meet_the_team.html?category=sponsor&item=%E5%93%88%E6%A3%92%E9%9A%8A%E5%B0%88%E5%B1%AC%E5%AF%A6%E6%9C%A8%E9%98%B2%E6%BD%AE%E6%9D%AF%E5%A2%8A%20(NT%24280)#contact" class="px-5 py-2 bg-[#800020] text-[#D4AF37] border-2 border-[#D4AF37] text-xs font-black tracking-wider uppercase hover:bg-[#9d1135] transition">
+                搶先認購 ➔
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 品牌宣言與吉祥物 (Brand Manifesto) -->
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="npb-card p-6 border-2 border-[#D4AF37] w-full max-w-sm text-center relative overflow-hidden bg-[#1A1416]">
+            <div class="w-full h-72 bg-[#111111] border border-gray-800 flex items-center justify-center p-4 mb-4">
+              <img src="assets/images/logo-mascot.png" alt="HotBone 哈棒隊官方吉祥物" class="max-h-full object-contain">
+            </div>
+            <span class="npb-badge-gold text-xs">OFFICIAL MASCOT</span>
+            <h3 class="text-xl font-black text-white font-headline mt-2">哈棒隊吉祥物：生氣勃勃！</h3>
+            <p class="text-xs text-gray-400 mt-1">象徵創隊十餘年無論風雨逆境，永遠保持昂揚的直男鬥志</p>
           </div>
         </div>
-        <p class="text-xs text-gray-400 leading-relaxed">
-          文華高中第 14 屆校友業餘棒球隊。以球會友的幹話集散地，逆風小人物的熱血逆襲，非正經職棒多元宇宙。
-        </p>
-        <div class="pt-2 flex items-center space-x-3 text-gray-400">
-          <a href="https://www.instagram.com/hotbone_whsh" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition" title="Instagram">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/whshhotboner" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition" title="Facebook">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.595 0 9 1.583 9 4.615V8z"/></svg>
-          </a>
-          <a href="https://open.firstory.me/user/hotbone/episodes" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-400 transition" title="Firstory Podcast">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5v-4a7 7 0 1 1 14 0v4h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/></svg>
-          </a>
+
+        <div class="lg:col-span-7 space-y-6">
+          <span class="npb-badge-burgundy text-xs">HOTBONE PHILOSOPHY</span>
+
+          <h2 class="text-3xl sm:text-5xl font-black text-white font-headline leading-tight">
+            我們不打正經職棒，<br>
+            <span class="text-[#D4AF37]">但我們的棒子比誰都還要生氣勃勃！</span>
+          </h2>
+
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+            文華哈棒隊 (HotBone) 起源於文華高中第 14 屆的兄弟情誼。我們在紅土球場上揮灑汗水，也在社群幹話裡爭寵奪冠。對我們而言，棒球從來就不只是輸贏，而是讓一群長大後的小人物聚在一起、宣洩荷爾蒙與生命熱情的唯一理由。
+          </p>
+
+          <!-- 三大核心基石（統一 h3 語意層級） -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 bg-[#1A1416] border-2 border-gray-800 hover:border-[#D4AF37] transition">
+              <span class="block text-xl font-bebas text-[#D4AF37]">01 // TRASH TALK</span>
+              <h3 class="font-bold text-white text-base mt-1">幹話集散地</h3>
+              <p class="text-xs text-gray-400 mt-1">將日常爭寵內鬥轉化為數位典藏與熱血傳奇。</p>
+            </div>
+            <div class="p-4 bg-[#1A1416] border-2 border-gray-800 hover:border-[#D4AF37] transition">
+              <span class="block text-xl font-bebas text-[#D4AF37]">02 // HEADWIND</span>
+              <h3 class="font-bold text-white text-base mt-1">逆風熱血敘事</h3>
+              <p class="text-xs text-gray-400 mt-1">不管比分落後多少，自信與費洛蒙永不熄滅。</p>
+            </div>
+            <div class="p-4 bg-[#1A1416] border-2 border-gray-800 hover:border-[#D4AF37] transition">
+              <span class="block text-xl font-bebas text-[#D4AF37]">03 // MULTIVERSE</span>
+              <h3 class="font-bold text-white text-base mt-1">非正經多元宇宙</h3>
+              <p class="text-xs text-gray-400 mt-1">跨界 91Boner 樂團、怡園主場與老司機專欄。</p>
+            </div>
+          </div>
         </div>
+
       </div>
+    </section>
 
-      <!-- Col 2: 球隊與賽事 -->
-      <div class="space-y-3">
-        <h4 class="text-xs font-black text-[#D4AF37] uppercase tracking-wider font-mono border-l-2 border-[#800020] pl-2">
-          TEAM & SCHEDULE // 球隊與賽事
-        </h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="index.html" class="hover:text-[#D4AF37] transition">門戶首頁 (Top)</a></li>
-          <li><a href="roster.html" class="hover:text-[#D4AF37] transition">選手名鑑 (Roster)</a></li>
-          <li><a href="legends.html" class="hover:text-[#D4AF37] transition">賽程與戰報 (Schedule)</a></li>
-          <li><a href="meet_the_team.html" class="hover:text-[#D4AF37] transition">文華怡園球場 (Stadium Guide)</a></li>
-        </ul>
-      </div>
+  </main>
 
-      <!-- Col 3: 球迷俱樂部 & 媒體 -->
-      <div class="space-y-3">
-        <h4 class="text-xs font-black text-[#D4AF37] uppercase tracking-wider font-mono border-l-2 border-[#800020] pl-2">
-          FAN CLUB & MEDIA // 俱樂部與媒體
-        </h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="meet_the_team.html#fanclub" class="hover:text-[#D4AF37] transition">哈棒兄弟會 (Fan Club)</a></li>
-          <li><a href="legends.html#podcast" class="hover:text-[#D4AF37] transition">官方 Podcast《文華哈棒隊》</a></li>
-          <li><a href="legends.html#91boner" class="hover:text-[#D4AF37] transition">91Boner 搖滾龐克聯名專區</a></li>
-          <li><a href="profile.html" class="hover:text-[#D4AF37] transition">費洛蒙會員通行證</a></li>
-        </ul>
-      </div>
-
-      <!-- Col 4: 商城與老司機 -->
-      <div class="space-y-3">
-        <h4 class="text-xs font-black text-[#D4AF37] uppercase tracking-wider font-mono border-l-2 border-[#800020] pl-2">
-          BAYSTORE & SECRET // 商城與合作
-        </h4>
-        <ul class="space-y-2 text-xs">
-          <li><a href="merch.html" class="hover:text-[#D4AF37] transition">HOTBONE BAYSTORE 官方商城</a></li>
-          <li><a href="merch.html#secret" class="hover:text-red-400 transition">老司機深夜專欄 (18+)</a></li>
-          <li><a href="meet_the_team.html#contact" class="hover:text-[#D4AF37] transition">發射費洛蒙 (Contact Us)</a></li>
-        </ul>
-      </div>
-
-    </div>
-
-    <!-- 版權與系統宣告條 -->
-    <div class="border-t border-gray-900 py-6 px-4">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500">
-        <div>
-          © 2026 HOTBONE Baseball Club. All Rights Reserved. 文華哈棒隊 版權所有
-        </div>
-        <div class="font-mono text-[11px] text-gray-600">
-          Official Domain: <a href="https://hot-bone.com" class="text-yellow-500/80 hover:text-yellow-400">hot-bone.com</a> ✕ Hosted on GitHub Pages
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==========================================
-       全站通用 Supabase 會員認證彈窗 (Auth Modal)
-       保留所有原有 JS 綁定 ID
-       ========================================== -->
-  <div id="auth-modal" class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="bg-[#1A1416] border-2 border-[#D4AF37] w-full max-w-md p-6 sm:p-8 shadow-2xl relative">
-      <button id="auth-modal-close" class="absolute top-4 right-4 text-gray-400 hover:text-white p-2 hover:bg-gray-800 transition">✕</button>
-
-      <div class="text-center mb-6">
-        <img src="assets/images/logo-emblem.png" alt="HotBone" class="w-12 h-12 mx-auto mb-2">
-        <h3 id="auth-modal-title" class="text-2xl font-black text-white font-headline">哈棒會員登入</h3>
-        <p id="auth-modal-prompt" class="text-xs text-[#D4AF37] mt-1 bg-[#800020]/60 py-1 px-3 inline-block hidden font-bold border border-[#D4AF37]/50"></p>
-      </div>
-
-      <div id="auth-error-msg" class="hidden mb-4 p-3 bg-red-950/80 border border-red-500 text-red-200 text-xs text-center"></div>
-
-      <div class="flex border-b border-gray-800 mb-6">
-        <button id="tab-login-btn" class="flex-1 py-2 text-sm font-bold text-[#D4AF37] border-b-2 border-[#D4AF37] bg-[#800020]/30 transition">會員登入</button>
-        <button id="tab-register-btn" class="flex-1 py-2 text-sm font-bold text-gray-400 border-b-2 border-transparent hover:text-white transition">免費註冊</button>
-      </div>
-
-      <!-- Google 一鍵登入 -->
-      <div class="mb-6">
-        <button id="google-login-btn" type="button" class="w-full py-3 px-4 bg-white hover:bg-gray-100 text-gray-900 font-bold text-sm flex items-center justify-center space-x-3 shadow-md transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-          </svg>
-          <span>使用 Google 帳號一鍵登入</span>
-        </button>
-      </div>
-
-      <div class="relative flex py-2 items-center mb-6">
-        <div class="flex-grow border-t border-gray-800"></div>
-        <span class="flex-shrink mx-4 text-gray-500 text-xs uppercase font-mono">OR EMAIL</span>
-        <div class="flex-grow border-t border-gray-800"></div>
-      </div>
-
-      <!-- 登入表單 -->
-      <form id="auth-login-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">電子信箱 (Email)</label>
-          <input type="email" id="login-email" required placeholder="your@email.com" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">密碼</label>
-          <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <button type="submit" class="w-full py-3 bg-[#800020] text-[#D4AF37] font-bold text-sm border border-[#D4AF37] hover:bg-[#9d1135] transition shadow-lg">
-          登入哈棒會員
-        </button>
-      </form>
-
-      <!-- 註冊表單 -->
-      <form id="auth-register-form" class="space-y-4 hidden">
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">球友暱稱 / 綽號</label>
-          <input type="text" id="register-nickname" required placeholder="例如：文華大谷翔平" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">電子信箱 (Email)</label>
-          <input type="email" id="register-email" required placeholder="your@email.com" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-gray-300 mb-1">設定密碼 (至少6碼)</label>
-          <input type="password" id="register-password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-2.5 bg-[#111111] border border-gray-700 text-white text-sm focus:border-[#D4AF37] focus:outline-none">
-        </div>
-        <button type="submit" class="w-full py-3 bg-[#800020] text-[#D4AF37] font-bold text-sm border border-[#D4AF37] hover:bg-[#9d1135] transition shadow-lg">
-          免費註冊加入
-        </button>
-      </form>
-
-    </div>
-  </div>
+  <!-- 全站共用 Footer -->
+  <div id="site-footer"></div>
 
   <!-- Scripts -->
+  <script src="assets/js/layout.js"></script>
   <script src="assets/js/supabase-auth.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
